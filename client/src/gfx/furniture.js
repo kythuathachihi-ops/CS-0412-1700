@@ -376,7 +376,7 @@ export function buildHchFurniture(parent, d = {}) {
 
     const chair = makeOfficeChair(mats, ownedGeos, { highBack: false });
     chair.position.set(-0.45, 0, -0.78);
-    chair.rotation.y = Math.PI + 0.15;
+    chair.rotation.y = 0.15;
     root.add(chair);
   } else if (variant === 'service_desk') {
     // Quầy dịch vụ & bảo hành dài 6.4m ở cuối showroom Trệt
@@ -407,7 +407,7 @@ export function buildHchFurniture(parent, d = {}) {
 
       const ch = makeOfficeChair(mats, ownedGeos);
       ch.position.set(wx + 0.12, 0, -0.86);
-      ch.rotation.y = Math.PI - 0.12;
+      ch.rotation.y = -0.12;
       root.add(ch);
     }
   } else if (variant === 'meeting_table') {
@@ -527,7 +527,7 @@ export function buildHchFurniture(parent, d = {}) {
     }
   } else if (variant === 'exec_desk') {
     // Bàn quản lý phòng riêng Lầu 3 (2.0 x 1.2m, gỗ óc chó + ghế giám đốc lưng cao + 2 ghế khách)
-    const topGeo = rbox(2.0, 0.055, 1.2, 0.016);
+    const topGeo = rbox(2.8, 0.075, 1.2, 0.016);
     const legGeo = rbox(0.05, 0.73, 0.05, 0.008);
     const lampBaseGeo = new THREE.CylinderGeometry(0.08, 0.09, 0.02, 14);
     const lampArmGeo = tubePath([[0, 0.02, 0], [-0.04, 0.28, -0.02], [0.10, 0.36, 0.08]], 0.012, 10, 6, false);
@@ -535,7 +535,7 @@ export function buildHchFurniture(parent, d = {}) {
     ownedGeos.push(topGeo, legGeo, lampBaseGeo, lampArmGeo, lampHeadGeo);
 
     addMesh(root, topGeo, mats.walnut, 0, 0.76, 0);
-    for (const lx of [-0.90, 0.90]) {
+    for (const lx of [-1.28, 1.28]) {
       for (const lz of [-0.50, 0.50]) addMesh(root, legGeo, mats.darkMetal, lx, 0.365, lz);
     }
     const ws = makeWorkstationSetup(mats, ownedGeos, mats.screenWork);
@@ -553,7 +553,7 @@ export function buildHchFurniture(parent, d = {}) {
     const execMats = { ...mats, chairFabric: mats.chairExec, chairBack: mats.chairExec };
     const execCh = makeOfficeChair(execMats, ownedGeos, { highBack: true });
     execCh.position.set(0.0, 0, -0.92);
-    execCh.rotation.y = Math.PI - 0.18;
+    execCh.rotation.y = -0.08;
     root.add(execCh);
 
     for (const [gx, gyaw] of [[-0.52, 0.15], [0.52, -0.15]]) {
@@ -570,3 +570,4 @@ export function buildHchFurniture(parent, d = {}) {
   parent.add(root);
   return root;
 }
+

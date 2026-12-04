@@ -7,6 +7,7 @@
 // - Đồ vật trang trí (chậu cây, chai thủy tinh, thùng gỗ nhỏ, đèn lồng, dưa hấu/dừa) bắn trúng thì bể vỡ rơi rớt mảnh vụn.
 import * as THREE from 'three';
 import { rbox, limb, sculptedLimb, ellipsoid, sculptedEllipsoid, lathe, latheZ, tubePath } from './shapes.js';
+import { createOfficeOccupants } from './hchOffice.js';
 import { createHchStreet } from './hchStreet.js';
 import { HchStaffManager } from './hchStaffAI.js';
 
@@ -1013,6 +1014,7 @@ export class AmbientLifeSystem {
     this.shardGeo = new THREE.BoxGeometry(0.09, 0.05, 0.09);
     this.featherGeo = new THREE.BoxGeometry(0.075, 0.008, 0.032);
     this.hchStaff = new HchStaffManager(this.root, MAP);
+    this.office = MAP.id === 'pho_cong_nghe' ? createOfficeOccupants(this.root, MAP) : null;
     this.street = MAP.id === 'pho_cong_nghe' ? createHchStreet(this.root, buildPedestrianMesh) : null;
     this._buildAll();
   }
@@ -1575,6 +1577,7 @@ export class AmbientLifeSystem {
     this._updateCats(step);
     this._updateFish(step, time);
     this._updateChickens(step);
+    this.office?.update(step);
     this.street?.update(step);
     this._updatePedestrians(step);
     this._updateDebris(step);
