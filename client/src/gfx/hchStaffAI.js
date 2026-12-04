@@ -33,7 +33,7 @@ export const HCH_STAFF_PROFILES = [
     waypoints: [
       { x: -3.2, z: 1.1, wait: 2.0 },
       { x: 0.8, z: 0.6, wait: 1.8 },
-      { x: -0.6, z: -2.5, wait: 2.2 },
+      { x: 0.2, z: 1.6, wait: 2.2 },
       { x: -4.4, z: 0.7, wait: 1.5 },
     ],
     approachPos: { x: -2.8, z: -0.15 },
@@ -246,7 +246,7 @@ export function stepHchStaffAgent(st, dt, camPos = null, combatActive = false) {
   if (!combatActive && sameFloorNearby && (st.state === 'greet' || st.greetCooldown <= 0)) {
     if (st.state !== 'greet') {
       st.state = 'greet';
-      st.pauseT = 3.2;
+      st.pauseT = st.profile.floorId === 'G' ? 1.1 : 3.2;
       st.greetCooldown = 9.0;
       st.bubbleText = !st.hasShownInitialGreet
         ? st.profile.greetLines[0]
@@ -289,8 +289,10 @@ export function stepHchStaffAgent(st, dt, camPos = null, combatActive = false) {
   const dz = wp.z - st.z;
   const dist = Math.hypot(dx, dz);
   if (dist <= 0.16) {
-    st.wpIdx = (st.wpIdx + 1) % wps.length;
-    st.pauseT = wp.wait || 1.8;
+    const showroom = st.profile.floorId === 'G';
+    const direction = showroom && Math.random() < 0.35 ? -1 : 1;
+    st.wpIdx = (st.wpIdx + direction + wps.length) % wps.length;
+    st.pauseT = showroom ? 0.25 + Math.random() * 0.8 : (wp.wait || 1.8);
     st.moveSpeed = 0;
     return st;
   }
@@ -572,3 +574,4 @@ export class HchStaffManager {
     }
   }
 }
+

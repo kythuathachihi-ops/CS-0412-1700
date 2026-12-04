@@ -7,6 +7,7 @@
 // - Đồ vật trang trí (chậu cây, chai thủy tinh, thùng gỗ nhỏ, đèn lồng, dưa hấu/dừa) bắn trúng thì bể vỡ rơi rớt mảnh vụn.
 import * as THREE from 'three';
 import { rbox, limb, sculptedLimb, ellipsoid, sculptedEllipsoid, lathe, latheZ, tubePath } from './shapes.js';
+import { createHchStreet } from './hchStreet.js';
 import { HchStaffManager } from './hchStaffAI.js';
 
 const STREET_MAPS = new Set([
@@ -315,7 +316,7 @@ export function planAmbientLife(MAP) {
 
   // 4. Người dân ngẫu nhiên dạo phố (sợ chạy khi đạn bắn gần, trúng đạn thì chết)
   const pedestrians = [];
-  if (biomes.hasPedestrians) {
+  if (biomes.hasPedestrians && MAP.id !== 'pho_cong_nghe') {
     const pedCount = 4;
     const seeds = sampleClearGroundPoints(pedCount, 0.85, boxes, waterZones, MAP, rng);
     const shirts = ['#e5b949', '#d66863', '#529fa3', '#7ea36b', '#d98a4c', '#b478b0'];
@@ -1012,6 +1013,7 @@ export class AmbientLifeSystem {
     this.shardGeo = new THREE.BoxGeometry(0.09, 0.05, 0.09);
     this.featherGeo = new THREE.BoxGeometry(0.075, 0.008, 0.032);
     this.hchStaff = new HchStaffManager(this.root, MAP);
+    this.street = MAP.id === 'pho_cong_nghe' ? createHchStreet(this.root, buildPedestrianMesh) : null;
     this._buildAll();
   }
 
@@ -1573,6 +1575,7 @@ export class AmbientLifeSystem {
     this._updateCats(step);
     this._updateFish(step, time);
     this._updateChickens(step);
+    this.street?.update(step);
     this._updatePedestrians(step);
     this._updateDebris(step);
     if (this.hchStaff) this.hchStaff.update(step, camPos);
@@ -1941,7 +1944,9 @@ export class AmbientLifeSystem {
     if (this.hchStaff) this.hchStaff.dispose();
     this.shardGeo.dispose();
     this.featherGeo.dispose();
+    this.street?.dispose();
     disposeGroup(this.root);
     this.scene.remove(this.root);
   }
 }
+
