@@ -1,0 +1,270 @@
+{
+  "version": "2.0",
+  "archetype": "tiered-mountain-village",
+  "tacticalProfile": "hill-terraces-suspension-bridge-and-belltower",
+  "footprint": {
+    "shape": "stepped-mountain-ridge",
+    "width": 108,
+    "depth": 108,
+    "areaRatio": 0.76,
+    "polygon": [
+      [
+        -39.79,
+        -54.0
+      ],
+      [
+        54.0,
+        -54.0
+      ],
+      [
+        54.0,
+        36.95
+      ],
+      [
+        39.79,
+        36.95
+      ],
+      [
+        39.79,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        -36.95
+      ],
+      [
+        -39.79,
+        -36.95
+      ]
+    ],
+    "carvedZones": [
+      "NW Cliff",
+      "SE Cliff"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Bãi đá Ruộng Bậc thang Bắc",
+      "x": -20.6,
+      "y": 0.0,
+      "z": -23.4,
+      "radius": 5.17
+    },
+    {
+      "id": "B",
+      "name": "Sân Nhà Gỗ Đông-Nam",
+      "x": 20.6,
+      "y": 0.0,
+      "z": 23.4,
+      "radius": 5.17
+    }
+  ],
+  "routes": [
+    {
+      "id": "west_terrace",
+      "name": "Sườn đồi Tây",
+      "laneType": "vertical",
+      "lengthM": 80,
+      "minWidthM": 3.4,
+      "maxElevationM": 2.8,
+      "waypoints": [
+        [
+          -19.89,
+          0,
+          44.05
+        ],
+        [
+          -29.84,
+          0,
+          15.63
+        ],
+        [
+          -29.84,
+          2.8,
+          -2.84
+        ],
+        [
+          -29.84,
+          0,
+          -22.74
+        ],
+        [
+          -20.61,
+          0,
+          -23.45
+        ]
+      ]
+    },
+    {
+      "id": "mid_belltower",
+      "name": "Đồi Tháp Chuông Trung tâm",
+      "laneType": "mid",
+      "lengthM": 91,
+      "minWidthM": 3.6,
+      "maxElevationM": 1.6,
+      "waypoints": [
+        [
+          0.0,
+          0,
+          44.05
+        ],
+        [
+          0.0,
+          0,
+          19.89
+        ],
+        [
+          6.39,
+          0,
+          0.0
+        ],
+        [
+          0.0,
+          0,
+          -19.89
+        ],
+        [
+          0.0,
+          0,
+          -44.05
+        ]
+      ]
+    },
+    {
+      "id": "suspension_bridge",
+      "name": "Cầu treo gỗ tầng 2",
+      "laneType": "vertical",
+      "lengthM": 63,
+      "minWidthM": 2.8,
+      "maxElevationM": 2.8,
+      "waypoints": [
+        [
+          -29.84,
+          2.8,
+          -14.92
+        ],
+        [
+          0.0,
+          2.8,
+          -14.92
+        ],
+        [
+          29.84,
+          2.8,
+          -14.92
+        ]
+      ]
+    },
+    {
+      "id": "east_village",
+      "name": "Bản làng sườn Đông",
+      "laneType": "flank",
+      "lengthM": 80,
+      "minWidthM": 3.4,
+      "maxElevationM": 2.8,
+      "waypoints": [
+        [
+          19.89,
+          0,
+          -44.05
+        ],
+        [
+          29.84,
+          0,
+          -15.63
+        ],
+        [
+          29.84,
+          2.8,
+          2.84
+        ],
+        [
+          29.84,
+          0,
+          22.74
+        ],
+        [
+          20.61,
+          0,
+          23.45
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "central_terrace",
+      "elevationM": 1.6,
+      "desc": "Bậc thang đá trung tâm"
+    },
+    {
+      "id": "suspension_skyway",
+      "elevationM": 2.8,
+      "desc": "Cầu treo gỗ nối hai sườn núi"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      0.0,
+      2.8,
+      -14.92
+    ],
+    [
+      -29.84,
+      2.8,
+      -2.84
+    ],
+    [
+      29.84,
+      2.8,
+      2.84
+    ],
+    [
+      0.0,
+      1.6,
+      4.26
+    ]
+  ],
+  "chokePoints": [
+    [
+      -15.63,
+      22.03
+    ],
+    [
+      15.63,
+      -22.03
+    ],
+    [
+      0.0,
+      -14.92
+    ],
+    [
+      6.39,
+      0.0
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Bell Tower + Wooden Houses + Boulders"
+    }
+  ],
+  "landmarks": [
+    "Stone Bell Tower",
+    "Suspension Wooden Bridge",
+    "Stepped Rice Terraces",
+    "Mountain Pines"
+  ]
+}

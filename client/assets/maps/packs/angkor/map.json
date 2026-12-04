@@ -1,0 +1,56 @@
+{
+  "id": "angkor",
+  "name": "Đền cổ Angkor Wat – Campuchia",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Quần thể đền cổ giữa rừng nhiệt đới: sân nghi lễ trung tâm rộng với đài tháp bậc thang 2.4m ở giữa, bao quanh bởi 4 hành lang đá rêu phong, tượng đá và rễ cây cổ thụ.",
+  "environment": "mountain",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "mountain",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "temple-courtyard-compound",
+    "routeCount": 3,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Hành lang Tượng đá Tây",
+        "x": -32.1,
+        "y": 0.0,
+        "z": -14.6,
+        "radius": 5.17
+      },
+      {
+        "id": "B",
+        "name": "Hành lang Tượng đá Đông",
+        "x": 32.1,
+        "y": 0.0,
+        "z": 14.6,
+        "radius": 5.17
+      }
+    ]
+  }
+}

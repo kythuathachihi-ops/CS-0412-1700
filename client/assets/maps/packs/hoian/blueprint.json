@@ -1,0 +1,265 @@
+{
+  "version": "2.0",
+  "archetype": "canal-bisected-ancient-town",
+  "tacticalProfile": "tight-alley-ambush-and-bridge-control",
+  "footprint": {
+    "shape": "canal-old-quarter",
+    "width": 102,
+    "depth": 102,
+    "areaRatio": 0.72,
+    "polygon": [
+      [
+        -39.97,
+        -51.0
+      ],
+      [
+        51.0,
+        -51.0
+      ],
+      [
+        51.0,
+        39.97
+      ],
+      [
+        39.97,
+        39.97
+      ],
+      [
+        39.97,
+        51.0
+      ],
+      [
+        -51.0,
+        51.0
+      ],
+      [
+        -51.0,
+        -39.97
+      ],
+      [
+        -39.97,
+        -39.97
+      ]
+    ],
+    "carvedZones": [
+      "Thu Bon River Canal",
+      "NW & SE Corner Houses"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Sân Đình Chùa Cầu",
+      "x": -25.5,
+      "y": 0.0,
+      "z": -17.9,
+      "radius": 5.17
+    },
+    {
+      "id": "B",
+      "name": "Chợ Đèn Lồng Đông",
+      "x": 26.2,
+      "y": 0.0,
+      "z": 21.4,
+      "radius": 5.17
+    }
+  ],
+  "routes": [
+    {
+      "id": "chua_cau_west",
+      "name": "Cầu Chùa Cầu – Sân Đình A",
+      "laneType": "main",
+      "lengthM": 80,
+      "minWidthM": 3.4,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          19.3,
+          0,
+          41.35
+        ],
+        [
+          -30.32,
+          0,
+          30.32
+        ],
+        [
+          -30.32,
+          0,
+          0.0
+        ],
+        [
+          -28.26,
+          0,
+          -17.23
+        ]
+      ]
+    },
+    {
+      "id": "mid_stone_bridge",
+      "name": "Phố Giữa & Cầu Đá",
+      "laneType": "mid",
+      "lengthM": 88,
+      "minWidthM": 3.6,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          13.78,
+          0,
+          38.59
+        ],
+        [
+          0.0,
+          0,
+          16.54
+        ],
+        [
+          0.0,
+          0,
+          0.0
+        ],
+        [
+          -5.51,
+          0,
+          -16.54
+        ],
+        [
+          -19.3,
+          0,
+          -38.59
+        ]
+      ]
+    },
+    {
+      "id": "balcony_bridge",
+      "name": "Cầu Ban Công Nhà Cổ Tầng 2",
+      "laneType": "vertical",
+      "lengthM": 55,
+      "minWidthM": 2.6,
+      "maxElevationM": 3.2,
+      "waypoints": [
+        [
+          9.92,
+          0,
+          30.32
+        ],
+        [
+          9.92,
+          3.2,
+          14.61
+        ],
+        [
+          -9.92,
+          3.2,
+          14.61
+        ],
+        [
+          -9.92,
+          0,
+          30.32
+        ]
+      ]
+    },
+    {
+      "id": "east_silk_alley",
+      "name": "Hẻm Lụa Đông – Cầu Gỗ",
+      "laneType": "flank",
+      "lengthM": 77,
+      "minWidthM": 3.2,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -19.3,
+          0,
+          -38.59
+        ],
+        [
+          24.81,
+          0,
+          -33.08
+        ],
+        [
+          30.32,
+          0,
+          0.0
+        ],
+        [
+          24.81,
+          0,
+          19.3
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "tube_house_balcony",
+      "elevationM": 3.2,
+      "desc": "Tầng 2 hai dãy nhà cổ và cầu ban công bắc ngang phố"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      -9.92,
+      3.2,
+      14.61
+    ],
+    [
+      9.92,
+      3.2,
+      14.61
+    ],
+    [
+      -30.32,
+      0,
+      0.0
+    ],
+    [
+      28.95,
+      0,
+      -13.78
+    ]
+  ],
+  "chokePoints": [
+    [
+      -30.32,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      30.32,
+      0.0
+    ],
+    [
+      0.0,
+      15.16
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "North Shrine + Tube Houses"
+    },
+    {
+      "from": "balcony_bridge",
+      "to": "mid_stone_bridge",
+      "maxRangeM": 24
+    }
+  ],
+  "landmarks": [
+    "Japanese Covered Bridge (Chùa Cầu)",
+    "2-Story Tube House Balcony",
+    "Lantern Canopies",
+    "River Sampans"
+  ]
+}

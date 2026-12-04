@@ -1,0 +1,56 @@
+{
+  "id": "iceland",
+  "name": "Căn cứ tuyết Iceland",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Căn cứ nghiên cứu Bắc Cực: nhà kho đông lạnh phía Tây, boong-ke chỉ huy 2 tầng ở giữa có cầu thang lên đài quan sát, và hào băng đánh vòng phía Đông.",
+  "environment": "snow",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "snow",
+    "fog": true,
+    "weather": "snow",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "arctic-mountain-compound",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Nhà kho Đông lạnh Tây",
+        "x": -26.2,
+        "y": 0.0,
+        "z": -17.0,
+        "radius": 5.29
+      },
+      {
+        "id": "B",
+        "name": "Bãi trực thăng Đông",
+        "x": 28.3,
+        "y": 0.0,
+        "z": 12.0,
+        "radius": 5.29
+      }
+    ]
+  }
+}

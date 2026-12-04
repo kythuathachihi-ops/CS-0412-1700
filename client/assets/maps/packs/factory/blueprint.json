@@ -1,0 +1,285 @@
+{
+  "version": "2.0",
+  "archetype": "industrial-multi-level-factory",
+  "tacticalProfile": "vertical-flank-and-close-mid",
+  "footprint": {
+    "shape": "stepped-z-industrial",
+    "width": 106,
+    "depth": 106,
+    "areaRatio": 0.78,
+    "polygon": [
+      [
+        -39.05,
+        -53.0
+      ],
+      [
+        53.0,
+        -53.0
+      ],
+      [
+        53.0,
+        33.47
+      ],
+      [
+        39.05,
+        33.47
+      ],
+      [
+        39.05,
+        53.0
+      ],
+      [
+        -53.0,
+        53.0
+      ],
+      [
+        -53.0,
+        -33.47
+      ],
+      [
+        -39.05,
+        -33.47
+      ]
+    ],
+    "carvedZones": [
+      "NW Mechanical Cutout",
+      "SE Courtyard Cutout"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Dây chuyền lắp ráp Tây",
+      "x": -24.4,
+      "y": 0.0,
+      "z": -19.5,
+      "radius": 5.29
+    },
+    {
+      "id": "B",
+      "name": "Bồn chứa hóa chất Đông",
+      "x": 23.0,
+      "y": 0.0,
+      "z": 18.1,
+      "radius": 5.29
+    }
+  ],
+  "routes": [
+    {
+      "id": "west_assembly",
+      "name": "Cánh Tây – Dây chuyền A",
+      "laneType": "main",
+      "lengthM": 64,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -27.89,
+          0,
+          41.84
+        ],
+        [
+          -29.29,
+          0,
+          16.74
+        ],
+        [
+          -29.29,
+          0,
+          -5.58
+        ],
+        [
+          -27.89,
+          0,
+          -19.53
+        ]
+      ]
+    },
+    {
+      "id": "mid_turbine",
+      "name": "Trung tâm – Phòng Tuabin",
+      "laneType": "mid",
+      "lengthM": 81,
+      "minWidthM": 3.8,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -22.32,
+          0,
+          36.26
+        ],
+        [
+          -11.16,
+          0,
+          13.95
+        ],
+        [
+          0.0,
+          0,
+          -8.37
+        ],
+        [
+          11.16,
+          0,
+          -19.53
+        ],
+        [
+          25.11,
+          0,
+          -36.26
+        ]
+      ]
+    },
+    {
+      "id": "east_silos",
+      "name": "Cánh Đông – Kho Bồn B",
+      "laneType": "main",
+      "lengthM": 67,
+      "minWidthM": 3.8,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          27.89,
+          0,
+          -41.84
+        ],
+        [
+          29.29,
+          0,
+          -13.95
+        ],
+        [
+          27.89,
+          0,
+          5.58
+        ],
+        [
+          27.89,
+          0,
+          19.53
+        ]
+      ]
+    },
+    {
+      "id": "overhead_catwalk",
+      "name": "Sàn cầu thép tầng 2",
+      "laneType": "vertical",
+      "lengthM": 106,
+      "minWidthM": 3.2,
+      "maxElevationM": 3.2,
+      "waypoints": [
+        [
+          -42.54,
+          0,
+          30.68
+        ],
+        [
+          -42.54,
+          3.2,
+          -11.86
+        ],
+        [
+          0.0,
+          3.2,
+          -11.86
+        ],
+        [
+          42.54,
+          3.2,
+          -11.86
+        ],
+        [
+          42.54,
+          0,
+          -30.68
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "west_catwalk",
+      "elevationM": 3.2,
+      "desc": "Hành lang thép trên cao cánh Tây"
+    },
+    {
+      "id": "mid_skybridge",
+      "elevationM": 3.2,
+      "desc": "Cầu thép bắc ngang phòng Tuabin"
+    },
+    {
+      "id": "east_catwalk",
+      "elevationM": 3.2,
+      "desc": "Hành lang thép trên cao cánh Đông"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      -15.34,
+      5.58
+    ],
+    [
+      15.34,
+      -5.58
+    ],
+    [
+      -34.87,
+      -27.89
+    ],
+    [
+      33.47,
+      25.11
+    ],
+    [
+      0.0,
+      3.2,
+      -11.86
+    ]
+  ],
+  "chokePoints": [
+    [
+      -18.13,
+      -23.71
+    ],
+    [
+      -18.13,
+      6.97
+    ],
+    [
+      18.13,
+      -6.97
+    ],
+    [
+      18.13,
+      23.71
+    ],
+    [
+      0.0,
+      -11.86
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Central Turbine Block + Offset Partition Walls"
+    },
+    {
+      "from": "mid_skybridge",
+      "to": "siteA_approach",
+      "maxRangeM": 34
+    }
+  ],
+  "landmarks": [
+    "Overhead Yellow Crane",
+    "Central Turbine Core",
+    "Chemical Silos",
+    "Steel Skybridge"
+  ]
+}

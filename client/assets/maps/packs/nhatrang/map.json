@@ -1,0 +1,56 @@
+{
+  "id": "nhatrang",
+  "name": "Cảng biển Nha Trang",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Cảng container chữ L sát biển: tàu hàng neo đậu lên boong qua cầu thang, nhà kho hải quan đi xuyên vào trong, cần cẩu giàn và mê cung container.",
+  "environment": "coastal",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "coastal",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "l-shaped-harbor-pier",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Bến tàu hàng Tây",
+        "x": -16.1,
+        "y": 0.0,
+        "z": -21.7,
+        "radius": 5.29
+      },
+      {
+        "id": "B",
+        "name": "Bãi Container Đông",
+        "x": 22.4,
+        "y": 0.0,
+        "z": 11.9,
+        "radius": 5.29
+      }
+    ]
+  }
+}

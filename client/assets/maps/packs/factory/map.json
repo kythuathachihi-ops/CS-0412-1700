@@ -1,0 +1,56 @@
+{
+  "id": "factory",
+  "name": "Nhà máy công nghiệp",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Nhà máy lắp ráp công nghiệp 2 tầng: sàn cầu thép trên cao nối hai cánh, băng chuyền dây chuyền A, kho bồn hóa chất B và phòng tuabin trung tâm.",
+  "environment": "factory",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "factory",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": true
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "stepped-z-industrial",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Dây chuyền lắp ráp Tây",
+        "x": -24.4,
+        "y": 0.0,
+        "z": -19.5,
+        "radius": 5.29
+      },
+      {
+        "id": "B",
+        "name": "Bồn chứa hóa chất Đông",
+        "x": 23.0,
+        "y": 0.0,
+        "z": 18.1,
+        "radius": 5.29
+      }
+    ]
+  }
+}

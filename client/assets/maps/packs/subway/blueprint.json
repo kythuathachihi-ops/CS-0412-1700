@@ -1,0 +1,275 @@
+{
+  "version": "2.0",
+  "archetype": "indoor-subway-station-cqc",
+  "tacticalProfile": "split-platforms-through-train-and-mezzanine",
+  "footprint": {
+    "shape": "stepped-metro-concourse",
+    "width": 100,
+    "depth": 100,
+    "areaRatio": 0.8,
+    "polygon": [
+      [
+        -39.19,
+        -50.0
+      ],
+      [
+        50.0,
+        -50.0
+      ],
+      [
+        50.0,
+        33.78
+      ],
+      [
+        39.19,
+        33.78
+      ],
+      [
+        39.19,
+        50.0
+      ],
+      [
+        -50.0,
+        50.0
+      ],
+      [
+        -50.0,
+        -33.78
+      ],
+      [
+        -39.19,
+        -33.78
+      ]
+    ],
+    "carvedZones": [
+      "NW Ticket Cutout",
+      "SE Substation Cutout"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Sân ga Tuyến 1 Tây",
+      "x": -21.62,
+      "y": 0.8,
+      "z": -8.11,
+      "radius": 5.29
+    },
+    {
+      "id": "B",
+      "name": "Sân ga Tuyến 2 Đông",
+      "x": 21.62,
+      "y": 0.8,
+      "z": 8.11,
+      "radius": 5.29
+    }
+  ],
+  "routes": [
+    {
+      "id": "west_service_hall",
+      "name": "Hành lang kỹ thuật Tây",
+      "laneType": "flank",
+      "lengthM": 78,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -18.92,
+          0,
+          43.24
+        ],
+        [
+          -39.19,
+          0,
+          24.32
+        ],
+        [
+          -39.19,
+          0,
+          -2.7
+        ],
+        [
+          -21.62,
+          0.8,
+          -8.11
+        ]
+      ]
+    },
+    {
+      "id": "mid_train_crossing",
+      "name": "Đường ray & Toa tàu trung tâm",
+      "laneType": "mid",
+      "lengthM": 86,
+      "minWidthM": 3.0,
+      "maxElevationM": 0.8,
+      "waypoints": [
+        [
+          -5.41,
+          0,
+          43.24
+        ],
+        [
+          -5.68,
+          0,
+          13.51
+        ],
+        [
+          0.0,
+          0,
+          0.0
+        ],
+        [
+          5.68,
+          0,
+          -13.51
+        ],
+        [
+          5.41,
+          0,
+          -43.24
+        ]
+      ]
+    },
+    {
+      "id": "east_service_hall",
+      "name": "Hành lang kỹ thuật Đông",
+      "laneType": "flank",
+      "lengthM": 78,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          13.51,
+          0,
+          -43.24
+        ],
+        [
+          39.19,
+          0,
+          -24.32
+        ],
+        [
+          39.19,
+          0,
+          2.7
+        ],
+        [
+          21.62,
+          0.8,
+          8.11
+        ]
+      ]
+    },
+    {
+      "id": "control_mezzanine",
+      "name": "Cầu bộ hành & Phòng điều khiển",
+      "laneType": "vertical",
+      "lengthM": 73,
+      "minWidthM": 3.2,
+      "maxElevationM": 3.2,
+      "waypoints": [
+        [
+          -35.81,
+          0,
+          -21.62
+        ],
+        [
+          -35.81,
+          3.2,
+          -32.43
+        ],
+        [
+          0.0,
+          3.2,
+          -32.43
+        ],
+        [
+          35.81,
+          3.2,
+          -32.43
+        ],
+        [
+          35.81,
+          0,
+          -21.62
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "platform_west",
+      "elevationM": 0.8,
+      "desc": "Sân ga Tây"
+    },
+    {
+      "id": "platform_east",
+      "elevationM": 0.8,
+      "desc": "Sân ga Đông"
+    },
+    {
+      "id": "control_skybridge",
+      "elevationM": 3.2,
+      "desc": "Cầu điều khiển tầng 2 nhìn bao quát đường ray"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      -5.68,
+      0,
+      -6.76
+    ],
+    [
+      5.68,
+      0,
+      6.76
+    ],
+    [
+      0.0,
+      3.2,
+      -32.43
+    ],
+    [
+      -32.43,
+      0,
+      -2.7
+    ]
+  ],
+  "chokePoints": [
+    [
+      -5.68,
+      -2.03
+    ],
+    [
+      5.68,
+      2.03
+    ],
+    [
+      -31.76,
+      -2.7
+    ],
+    [
+      31.76,
+      2.7
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Ticket Booths + Parked Metro Trains"
+    }
+  ],
+  "landmarks": [
+    "Parked Metro Cars",
+    "Yellow Platform Edge",
+    "Steel Control Skybridge",
+    "Fluorescent Ceiling Vault"
+  ]
+}

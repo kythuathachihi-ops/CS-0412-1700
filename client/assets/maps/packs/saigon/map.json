@@ -1,0 +1,56 @@
+{
+  "id": "saigon",
+  "name": "Đô thị hiện đại – TP.HCM",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Quảng trường đô thị hiện đại 3 tuyến: sảnh văn phòng kính phía Tây có lối đi xuyên bên trong, giàn giáo công trường 2 tầng phía Đông, đại lộ xe cộ và tượng đài trung tâm.",
+  "environment": "city",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "city",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "city-block-plaza",
+    "routeCount": 3,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Bãi đỗ xe Văn phòng Bắc",
+        "x": -23.9,
+        "y": 0.0,
+        "z": -21.2,
+        "radius": 5.17
+      },
+      {
+        "id": "B",
+        "name": "Công trường Xây dựng Đông-Nam",
+        "x": 26.0,
+        "y": 0.0,
+        "z": 22.6,
+        "radius": 5.17
+      }
+    ]
+  }
+}

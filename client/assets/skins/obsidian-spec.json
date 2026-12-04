@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "obsidian-spec",
+  "name": "Bóng Đêm Titan",
+  "author": "AHIHI Tactical",
+  "version": "1.0.0",
+  "description": "Trang phục tác chiến đêm đen than kết hợp đường viền nhận diện kim loại sáng.",
+  "teams": {
+    "B": {
+      "label": "Night Ops Blue",
+      "uniform": "#1f2733",
+      "pants": "#181f29",
+      "vest": "#12151a",
+      "pouch": "#252c38",
+      "helmet": "#1d2636",
+      "boot": "#101215",
+      "mask": "#13161c",
+      "glove": "#1f232b",
+      "glass": "#5c4a1e",
+      "accent": "#38bdf8",
+      "sleeve": "#1f2733",
+      "camo": "solid_tactical",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "swat_shield"
+    },
+    "A": {
+      "label": "Shadow Syndicate",
+      "uniform": "#332222",
+      "pants": "#261919",
+      "vest": "#1c1212",
+      "pouch": "#3b2220",
+      "helmet": "#2e1c1c",
+      "boot": "#141010",
+      "mask": "#191111",
+      "glove": "#291b1b",
+      "glass": "#4d1f1a",
+      "accent": "#ff4b36",
+      "sleeve": "#332222",
+      "camo": "solid_tactical",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "none"
+    }
+  }
+}

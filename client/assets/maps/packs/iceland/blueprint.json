@@ -1,0 +1,265 @@
+{
+  "version": "2.0",
+  "archetype": "arctic-research-bunker-compound",
+  "tacticalProfile": "mid-bunker-control-and-gorge-flank",
+  "footprint": {
+    "shape": "arctic-mountain-compound",
+    "width": 116,
+    "depth": 116,
+    "areaRatio": 0.68,
+    "polygon": [
+      [
+        -39.61,
+        -58.0
+      ],
+      [
+        58.0,
+        -58.0
+      ],
+      [
+        58.0,
+        36.78
+      ],
+      [
+        39.61,
+        36.78
+      ],
+      [
+        39.61,
+        58.0
+      ],
+      [
+        -58.0,
+        58.0
+      ],
+      [
+        -58.0,
+        31.12
+      ],
+      [
+        -42.44,
+        8.49
+      ],
+      [
+        -42.44,
+        -39.61
+      ]
+    ],
+    "carvedZones": [
+      "NW Glacial Cliff",
+      "SE Basalt Ridge",
+      "West Cliff Shelf"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Nhà kho Đông lạnh Tây",
+      "x": -26.2,
+      "y": 0.0,
+      "z": -17.0,
+      "radius": 5.29
+    },
+    {
+      "id": "B",
+      "name": "Bãi trực thăng Đông",
+      "x": 28.3,
+      "y": 0.0,
+      "z": 12.0,
+      "radius": 5.29
+    }
+  ],
+  "routes": [
+    {
+      "id": "cold_hangar",
+      "name": "Nhà kho Đông lạnh – Khu A",
+      "laneType": "main",
+      "lengthM": 74,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -22.63,
+          0,
+          48.1
+        ],
+        [
+          -25.46,
+          0,
+          16.98
+        ],
+        [
+          -26.17,
+          0,
+          -2.83
+        ],
+        [
+          -26.17,
+          0,
+          -16.98
+        ]
+      ]
+    },
+    {
+      "id": "bunker_tunnel",
+      "name": "Đường hầm Boong-ke Trung tâm",
+      "laneType": "mid",
+      "lengthM": 96,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -16.98,
+          0,
+          42.44
+        ],
+        [
+          1.41,
+          0,
+          22.63
+        ],
+        [
+          1.41,
+          0,
+          0.0
+        ],
+        [
+          1.41,
+          0,
+          -22.63
+        ],
+        [
+          16.98,
+          0,
+          -42.44
+        ]
+      ]
+    },
+    {
+      "id": "bunker_roof",
+      "name": "Đài quan sát nóc Boong-ke",
+      "laneType": "vertical",
+      "lengthM": 45,
+      "minWidthM": 3.4,
+      "maxElevationM": 3.2,
+      "waypoints": [
+        [
+          1.41,
+          0,
+          21.22
+        ],
+        [
+          1.41,
+          3.2,
+          0.0
+        ],
+        [
+          1.41,
+          0,
+          -21.22
+        ]
+      ]
+    },
+    {
+      "id": "east_gorge",
+      "name": "Hào băng & Hẻm đá Đông",
+      "laneType": "flank",
+      "lengthM": 79,
+      "minWidthM": 3.6,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          22.63,
+          0,
+          -48.1
+        ],
+        [
+          31.12,
+          0,
+          -19.8
+        ],
+        [
+          31.12,
+          0,
+          2.83
+        ],
+        [
+          28.29,
+          0,
+          16.98
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "bunker_observation_deck",
+      "elevationM": 3.2,
+      "desc": "Nóc Boong-ke chỉ huy nhìn bao quát Mid và đường vào B"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      1.41,
+      3.2,
+      0.0
+    ],
+    [
+      -20.51,
+      0,
+      -14.15
+    ],
+    [
+      31.12,
+      0,
+      -5.66
+    ],
+    [
+      33.95,
+      0,
+      22.63
+    ]
+  ],
+  "chokePoints": [
+    [
+      -26.17,
+      2.83
+    ],
+    [
+      -16.27,
+      -14.15
+    ],
+    [
+      1.41,
+      0.0
+    ],
+    [
+      31.12,
+      -14.15
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Central Command Bunker"
+    },
+    {
+      "from": "bunker_roof",
+      "to": "siteB",
+      "maxRangeM": 26
+    }
+  ],
+  "landmarks": [
+    "Geodesic Radar Dome",
+    "Cold Storage Hangar",
+    "Orange Snowcat",
+    "Helipad H"
+  ]
+}

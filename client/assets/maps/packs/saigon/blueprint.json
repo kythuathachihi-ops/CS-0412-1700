@@ -1,0 +1,225 @@
+{
+  "version": "2.0",
+  "archetype": "modern-city-3lane-avenue",
+  "tacticalProfile": "office-lobby-avenue-and-construction-scaffold",
+  "footprint": {
+    "shape": "city-block-plaza",
+    "width": 104,
+    "depth": 104,
+    "areaRatio": 0.78,
+    "polygon": [
+      [
+        -41.05,
+        -52.0
+      ],
+      [
+        52.0,
+        -52.0
+      ],
+      [
+        52.0,
+        41.05
+      ],
+      [
+        41.05,
+        41.05
+      ],
+      [
+        41.05,
+        52.0
+      ],
+      [
+        -52.0,
+        52.0
+      ],
+      [
+        -52.0,
+        -41.05
+      ],
+      [
+        -41.05,
+        -41.05
+      ]
+    ],
+    "carvedZones": [
+      "NW Corner Highrise",
+      "SE Corner Highrise"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Bãi đỗ xe Văn phòng Bắc",
+      "x": -23.9,
+      "y": 0.0,
+      "z": -21.2,
+      "radius": 5.17
+    },
+    {
+      "id": "B",
+      "name": "Công trường Xây dựng Đông-Nam",
+      "x": 26.0,
+      "y": 0.0,
+      "z": 22.6,
+      "radius": 5.17
+    }
+  ],
+  "routes": [
+    {
+      "id": "west_office_lobby",
+      "name": "Sảnh Văn phòng Tây",
+      "laneType": "main",
+      "lengthM": 71,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -19.16,
+          0,
+          42.42
+        ],
+        [
+          -26.0,
+          0,
+          19.16
+        ],
+        [
+          -23.26,
+          0,
+          0.0
+        ],
+        [
+          -23.95,
+          0,
+          -21.21
+        ]
+      ]
+    },
+    {
+      "id": "central_avenue",
+      "name": "Đại lộ Trung tâm",
+      "laneType": "mid",
+      "lengthM": 88,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          0.0,
+          0,
+          42.42
+        ],
+        [
+          6.16,
+          0,
+          19.16
+        ],
+        [
+          -6.16,
+          0,
+          0.0
+        ],
+        [
+          6.16,
+          0,
+          -19.16
+        ],
+        [
+          0.0,
+          0,
+          -42.42
+        ]
+      ]
+    },
+    {
+      "id": "east_scaffold",
+      "name": "Giàn giáo Công trường tầng 2",
+      "laneType": "vertical",
+      "lengthM": 66,
+      "minWidthM": 3.4,
+      "maxElevationM": 2.8,
+      "waypoints": [
+        [
+          28.74,
+          0,
+          21.89
+        ],
+        [
+          28.74,
+          2.8,
+          0.0
+        ],
+        [
+          28.74,
+          0,
+          -21.89
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "scaffold_deck",
+      "elevationM": 2.8,
+      "desc": "Sàn công trường tầng 2 cánh Đông"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      28.74,
+      2.8,
+      0.0
+    ],
+    [
+      -26.0,
+      0,
+      0.0
+    ],
+    [
+      0.0,
+      0,
+      16.42
+    ],
+    [
+      -16.42,
+      0,
+      -21.89
+    ]
+  ],
+  "chokePoints": [
+    [
+      -18.47,
+      0.0
+    ],
+    [
+      -26.68,
+      13.68
+    ],
+    [
+      -26.68,
+      -13.68
+    ],
+    [
+      28.74,
+      12.32
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Bus Shelters + Central Monument + Containers"
+    }
+  ],
+  "landmarks": [
+    "Glass Office Lobby",
+    "Construction Crane & Scaffold",
+    "Central Boulevard Monument",
+    "Sidewalk Trees"
+  ]
+}

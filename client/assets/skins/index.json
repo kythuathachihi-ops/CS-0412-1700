@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "skins": [
+    "classic-cs.json",
+    "ct-woodland-cz.json",
+    "swat-urban.json",
+    "arctic-ops.json",
+    "jungle-tiger.json",
+    "obsidian-spec.json"
+  ]
+}

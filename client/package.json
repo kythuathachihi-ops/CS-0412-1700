@@ -1,0 +1,88 @@
+{
+  "name": "ahihi-cs",
+  "version": "0.11.0-alpha",
+  "description": "AHIHI CS - game FPS 3D (Three.js + Electron)",
+  "author": "AHIHI",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && node serve.js",
+    "dist": "node build.js --min && electron-builder",
+    "dist:portable": "node build.js --min && electron-builder --win portable",
+    "test": "node test/foundation.mjs && node test/core.mjs && node test/keys.mjs && node test/maps.mjs && node test/offline.mjs && node test/nade.mjs && node test/nadeThrow.mjs && node test/assets.mjs && node test/env.mjs && node test/weaponkeys.mjs && node test/proctex.mjs && node test/gait.mjs && node test/characterRig.mjs && node test/hud.mjs && node test/revive.mjs && node test/hudconfig.mjs && node test/skins.mjs && node test/classicCharacters.mjs && node test/mapBranding.mjs && node test/water.mjs && node test/graphics.mjs && node test/ambientLife.mjs && node test/lighting.mjs",
+    "web": "node build.js && node serve.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  },
+  "build": {
+    "appId": "vn.ahihi.cs",
+    "productName": "AHIHI CS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "shared/**/*",
+      "dist/bundle.js",
+      "dist/decoders/**/*",
+      "assets/logo.png",
+      "index.html",
+      "style.css",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "AHIHI-CS-Portable.exe"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "artifactName": "AHIHI-CS.AppImage"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.action-games",
+      "artifactName": "AHIHI-CS.dmg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "manifest.json",
+          "packs.json",
+          "licenses.json",
+          "bindings.json",
+          "publisher.pub.pem",
+          "update.json",
+          "core/**",
+          "skins/**"
+        ]
+      }
+    ]
+  }
+}

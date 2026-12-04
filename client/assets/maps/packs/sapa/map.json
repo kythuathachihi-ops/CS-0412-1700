@@ -1,0 +1,56 @@
+{
+  "id": "sapa",
+  "name": "Làng núi Sa Pa – Lào Cai",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Bản làng vùng cao nhiều tầng địa hình: tháp chuông đá quan sát, cầu gỗ treo nối hai sườn đồi ở độ cao 2.8m, ruộng bậc thang leo lên được và dãy nhà gỗ dân tộc.",
+  "environment": "mountain",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "mountain",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "stepped-mountain-ridge",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Bãi đá Ruộng Bậc thang Bắc",
+        "x": -20.6,
+        "y": 0.0,
+        "z": -23.4,
+        "radius": 5.17
+      },
+      {
+        "id": "B",
+        "name": "Sân Nhà Gỗ Đông-Nam",
+        "x": 20.6,
+        "y": 0.0,
+        "z": 23.4,
+        "radius": 5.17
+      }
+    ]
+  }
+}

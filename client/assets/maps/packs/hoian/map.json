@@ -1,0 +1,56 @@
+{
+  "id": "hoian",
+  "name": "Phố cổ Hội An",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Khu phố cổ bị chia đôi bởi dòng sông Thu Bồn: qua cầu Chùa Cầu phía Tây, cầu Đá giữa phố hay cầu Gỗ phía Đông; hai dãy nhà ống 2 tầng nối nhau bằng cầu ban công.",
+  "environment": "hoian",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "hoian",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "canal-old-quarter",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Sân Đình Chùa Cầu",
+        "x": -25.5,
+        "y": 0.0,
+        "z": -17.9,
+        "radius": 5.17
+      },
+      {
+        "id": "B",
+        "name": "Chợ Đèn Lồng Đông",
+        "x": 26.2,
+        "y": 0.0,
+        "z": 21.4,
+        "radius": 5.17
+      }
+    ]
+  }
+}

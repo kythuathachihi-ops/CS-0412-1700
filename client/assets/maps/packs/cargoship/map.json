@@ -1,0 +1,56 @@
+{
+  "id": "cargoship",
+  "name": "Tàu hàng quân sự",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Chiến đấu trên tàu hàng quân sự giữa biển khơi: hành lang mạn tàu hai bên, mê cung container giữa boong, khoang máy tầng hầm và đài chỉ huy 2 tầng phía lái.",
+  "environment": "cargoship",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "cargoship",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": false
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "naval-cargo-vessel",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Khoang Container Mũi tàu",
+        "x": -13.1,
+        "y": 0.0,
+        "z": -28.3,
+        "radius": 5.17
+      },
+      {
+        "id": "B",
+        "name": "Khoang Máy & Boong Lái",
+        "x": 13.8,
+        "y": 0.0,
+        "z": 15.9,
+        "radius": 5.17
+      }
+    ]
+  }
+}

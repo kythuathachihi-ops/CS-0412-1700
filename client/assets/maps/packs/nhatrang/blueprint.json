@@ -1,0 +1,267 @@
+{
+  "version": "2.0",
+  "archetype": "l-shaped-seaport-with-ship",
+  "tacticalProfile": "hybrid-ship-deck-and-container-maze",
+  "footprint": {
+    "shape": "l-shaped-harbor-pier",
+    "width": 112,
+    "depth": 112,
+    "areaRatio": 0.66,
+    "polygon": [
+      [
+        -47.6,
+        -56.0
+      ],
+      [
+        36.4,
+        -56.0
+      ],
+      [
+        36.4,
+        -30.8
+      ],
+      [
+        33.6,
+        -16.8
+      ],
+      [
+        33.6,
+        56.0
+      ],
+      [
+        -47.6,
+        56.0
+      ]
+    ],
+    "carvedZones": [
+      "East Harbor Water Basin",
+      "West Ship Channel"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Bến tàu hàng Tây",
+      "x": -16.1,
+      "y": 0.0,
+      "z": -21.7,
+      "radius": 5.29
+    },
+    {
+      "id": "B",
+      "name": "Bãi Container Đông",
+      "x": 22.4,
+      "y": 0.0,
+      "z": 11.9,
+      "radius": 5.29
+    }
+  ],
+  "routes": [
+    {
+      "id": "ship_deck",
+      "name": "Boong tàu hàng Tây",
+      "laneType": "vertical",
+      "lengthM": 76,
+      "minWidthM": 3.6,
+      "maxElevationM": 2.4,
+      "waypoints": [
+        [
+          -19.6,
+          0,
+          43.4
+        ],
+        [
+          -34.3,
+          0,
+          32.2
+        ],
+        [
+          -34.3,
+          2.4,
+          0.0
+        ],
+        [
+          -34.3,
+          0,
+          -37.8
+        ],
+        [
+          -16.8,
+          0,
+          -22.4
+        ]
+      ]
+    },
+    {
+      "id": "mid_containers",
+      "name": "Mê cung Container Trung tâm",
+      "laneType": "mid",
+      "lengthM": 90,
+      "minWidthM": 3.4,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -8.4,
+          0,
+          44.8
+        ],
+        [
+          -5.6,
+          0,
+          16.8
+        ],
+        [
+          -4.2,
+          0,
+          -5.6
+        ],
+        [
+          0.0,
+          0,
+          -25.2
+        ],
+        [
+          2.8,
+          0,
+          -44.8
+        ]
+      ]
+    },
+    {
+      "id": "customs_warehouse",
+      "name": "Nhà kho Hải quan Đông",
+      "laneType": "flank",
+      "lengthM": 81,
+      "minWidthM": 3.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          14.0,
+          0,
+          -44.8
+        ],
+        [
+          25.2,
+          0,
+          -25.2
+        ],
+        [
+          25.2,
+          0,
+          -14.0
+        ],
+        [
+          25.2,
+          0,
+          -5.6
+        ],
+        [
+          21.0,
+          0,
+          16.8
+        ]
+      ]
+    },
+    {
+      "id": "crane_apron",
+      "name": "Hành lang dưới cần cẩu",
+      "laneType": "main",
+      "lengthM": 62,
+      "minWidthM": 4.5,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          2.8,
+          0,
+          44.8
+        ],
+        [
+          15.4,
+          0,
+          19.6
+        ],
+        [
+          15.4,
+          0,
+          2.8
+        ],
+        [
+          12.6,
+          0,
+          -19.6
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "cargo_ship_deck",
+      "elevationM": 2.4,
+      "desc": "Boong tàu hàng kiểm soát Bến Tây và Mid"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      -34.3,
+      2.4,
+      -5.6
+    ],
+    [
+      25.2,
+      0,
+      -14.0
+    ],
+    [
+      -9.8,
+      0,
+      9.8
+    ],
+    [
+      15.4,
+      0,
+      22.4
+    ]
+  ],
+  "chokePoints": [
+    [
+      -34.3,
+      26.6
+    ],
+    [
+      -34.3,
+      -32.2
+    ],
+    [
+      26.6,
+      -5.6
+    ],
+    [
+      -4.2,
+      5.6
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Staggered Container Stacks"
+    },
+    {
+      "from": "ship_deck",
+      "to": "siteA",
+      "maxRangeM": 22
+    }
+  ],
+  "landmarks": [
+    "Docked Cargo Ship",
+    "Red Gantry Crane",
+    "Customs House",
+    "Container Maze"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "ambientIntensity": 1.05,
+  "sunIntensity": 2.9,
+  "sunColor": "#e8f2ff",
+  "sunDirection": [
+    -0.3,
+    0.58,
+    -0.45
+  ],
+  "fog": {
+    "enabled": true,
+    "color": "#bfd2e0",
+    "near": 40,
+    "far": 175
+  },
+  "shadows": true,
+  "sky": {
+    "top": "#4c7299",
+    "mid": "#9cb9d1",
+    "horizon": "#dfe9f0"
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "generatedAt": "2026-12-03T08:43:30.402Z",
+  "maps": [
+    {
+      "folderName": "packs/angkor",
+      "manifest": {
+        "id": "angkor",
+        "name": "Đền cổ Angkor Wat – Campuchia",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Quần thể đền cổ giữa rừng nhiệt đới: sân nghi lễ trung tâm rộng với đài tháp bậc thang 2.4m ở giữa, bao quanh bởi 4 hành lang đá rêu phong, tượng đá và rễ cây cổ thụ.",
+        "environment": "mountain",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "mountain",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "temple-courtyard-compound",
+          "routeCount": 3,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Hành lang Tượng đá Tây",
+              "x": -32.1,
+              "y": 0,
+              "z": -14.6,
+              "radius": 5.17
+            },
+            {
+              "id": "B",
+              "name": "Hành lang Tượng đá Đông",
+              "x": 32.1,
+              "y": 0,
+              "z": 14.6,
+              "radius": 5.17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/cargoship",
+      "manifest": {
+        "id": "cargoship",
+        "name": "Tàu hàng quân sự",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Chiến đấu trên tàu hàng quân sự giữa biển khơi: hành lang mạn tàu hai bên, mê cung container giữa boong, khoang máy tầng hầm và đài chỉ huy 2 tầng phía lái.",
+        "environment": "cargoship",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "cargoship",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "naval-cargo-vessel",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Khoang Container Mũi tàu",
+              "x": -13.1,
+              "y": 0,
+              "z": -28.3,
+              "radius": 5.17
+            },
+            {
+              "id": "B",
+              "name": "Khoang Máy & Boong Lái",
+              "x": 13.8,
+              "y": 0,
+              "z": 15.9,
+              "radius": 5.17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/factory",
+      "manifest": {
+        "id": "factory",
+        "name": "Nhà máy công nghiệp",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Nhà máy lắp ráp công nghiệp 2 tầng: sàn cầu thép trên cao nối hai cánh, băng chuyền dây chuyền A, kho bồn hóa chất B và phòng tuabin trung tâm.",
+        "environment": "factory",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "factory",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": true
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "stepped-z-industrial",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Dây chuyền lắp ráp Tây",
+              "x": -24.4,
+              "y": 0,
+              "z": -19.5,
+              "radius": 5.29
+            },
+            {
+              "id": "B",
+              "name": "Bồn chứa hóa chất Đông",
+              "x": 23,
+              "y": 0,
+              "z": 18.1,
+              "radius": 5.29
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/hoian",
+      "manifest": {
+        "id": "hoian",
+        "name": "Phố cổ Hội An",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Khu phố cổ bị chia đôi bởi dòng sông Thu Bồn: qua cầu Chùa Cầu phía Tây, cầu Đá giữa phố hay cầu Gỗ phía Đông; hai dãy nhà ống 2 tầng nối nhau bằng cầu ban công.",
+        "environment": "hoian",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "hoian",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "canal-old-quarter",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Sân Đình Chùa Cầu",
+              "x": -25.5,
+              "y": 0,
+              "z": -17.9,
+              "radius": 5.17
+            },
+            {
+              "id": "B",
+              "name": "Chợ Đèn Lồng Đông",
+              "x": 26.2,
+              "y": 0,
+              "z": 21.4,
+              "radius": 5.17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/iceland",
+      "manifest": {
+        "id": "iceland",
+        "name": "Căn cứ tuyết Iceland",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Căn cứ nghiên cứu Bắc Cực: nhà kho đông lạnh phía Tây, boong-ke chỉ huy 2 tầng ở giữa có cầu thang lên đài quan sát, và hào băng đánh vòng phía Đông.",
+        "environment": "snow",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "snow",
+          "fog": true,
+          "weather": "snow",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "arctic-mountain-compound",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Nhà kho Đông lạnh Tây",
+              "x": -26.2,
+              "y": 0,
+              "z": -17,
+              "radius": 5.29
+            },
+            {
+              "id": "B",
+              "name": "Bãi trực thăng Đông",
+              "x": 28.3,
+              "y": 0,
+              "z": 12,
+              "radius": 5.29
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/nhatrang",
+      "manifest": {
+        "id": "nhatrang",
+        "name": "Cảng biển Nha Trang",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Cảng container chữ L sát biển: tàu hàng neo đậu lên boong qua cầu thang, nhà kho hải quan đi xuyên vào trong, cần cẩu giàn và mê cung container.",
+        "environment": "coastal",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "coastal",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "l-shaped-harbor-pier",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Bến tàu hàng Tây",
+              "x": -16.1,
+              "y": 0,
+              "z": -21.7,
+              "radius": 5.29
+            },
+            {
+              "id": "B",
+              "name": "Bãi Container Đông",
+              "x": 22.4,
+              "y": 0,
+              "z": 11.9,
+              "radius": 5.29
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/saigon",
+      "manifest": {
+        "id": "saigon",
+        "name": "Đô thị hiện đại – TP.HCM",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Quảng trường đô thị hiện đại 3 tuyến: sảnh văn phòng kính phía Tây có lối đi xuyên bên trong, giàn giáo công trường 2 tầng phía Đông, đại lộ xe cộ và tượng đài trung tâm.",
+        "environment": "city",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "city",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "city-block-plaza",
+          "routeCount": 3,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Bãi đỗ xe Văn phòng Bắc",
+              "x": -23.9,
+              "y": 0,
+              "z": -21.2,
+              "radius": 5.17
+            },
+            {
+              "id": "B",
+              "name": "Công trường Xây dựng Đông-Nam",
+              "x": 26,
+              "y": 0,
+              "z": 22.6,
+              "radius": 5.17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/sapa",
+      "manifest": {
+        "id": "sapa",
+        "name": "Làng núi Sa Pa – Lào Cai",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Bản làng vùng cao nhiều tầng địa hình: tháp chuông đá quan sát, cầu gỗ treo nối hai sườn đồi ở độ cao 2.8m, ruộng bậc thang leo lên được và dãy nhà gỗ dân tộc.",
+        "environment": "mountain",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "mountain",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": false
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "stepped-mountain-ridge",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Bãi đá Ruộng Bậc thang Bắc",
+              "x": -20.6,
+              "y": 0,
+              "z": -23.4,
+              "radius": 5.17
+            },
+            {
+              "id": "B",
+              "name": "Sân Nhà Gỗ Đông-Nam",
+              "x": 20.6,
+              "y": 0,
+              "z": 23.4,
+              "radius": 5.17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "folderName": "packs/subway",
+      "manifest": {
+        "id": "subway",
+        "name": "Nhà ga tàu điện ngầm",
+        "version": "2.0.0",
+        "author": "AHIHI Studio",
+        "description": "Nhà ga tàu điện ngầm kín mái: hai đường ray giữa sân ga, đoàn tàu metro đỗ có cửa đi xuyên qua, phòng điều khiển tầng 2 với cầu thang sắt và hành lang kỹ thuật hai bên.",
+        "environment": "subway",
+        "recommendedPlayers": 10,
+        "assets": {
+          "scene": "scene.glb",
+          "collision": "collision.glb",
+          "preview": null
+        },
+        "spawnPoints": "spawns.json",
+        "lighting": "lighting.json",
+        "blueprint": "blueprint.json",
+        "settings": {
+          "environment": "subway",
+          "fog": true,
+          "weather": "clear",
+          "shadows": true,
+          "indoor": true
+        },
+        "features": {
+          "rain": false,
+          "wind": true,
+          "dust": false,
+          "fog": true
+        },
+        "performance": {
+          "recommendedQuality": "balanced",
+          "maxVisibleEffects": 80
+        },
+        "tactical": {
+          "footprintShape": "stepped-metro-concourse",
+          "routeCount": 4,
+          "bombSites": [
+            {
+              "id": "A",
+              "name": "Sân ga Tuyến 1 Tây",
+              "x": -21.62,
+              "y": 0.8,
+              "z": -8.11,
+              "radius": 5.29
+            },
+            {
+              "id": "B",
+              "name": "Sân ga Tuyến 2 Đông",
+              "x": 21.62,
+              "y": 0.8,
+              "z": 8.11,
+              "radius": 5.29
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

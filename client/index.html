@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AHIHI CS — Game bắn súng FPS 3D 5v5 đa nền tảng." />
+  <title>AHIHI CS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- Menu chính -->
+  <div id="menu" class="screen">
+    <div class="menu-shell">
+      <header class="menu-topbar">
+        <div class="brand-wordmark">
+          <img src="assets/logo.png" alt="AHIHI CS" class="brand-logo" />
+          <span>AHIHI <span class="accent">CS</span></span>
+        </div>
+        <nav class="menu-nav" aria-label="Điều hướng chính">
+          <button type="button" class="nav-link active" data-nav="play">Chơi</button>
+          <button type="button" class="nav-link" data-nav="rooms">Tìm phòng</button>
+          <button type="button" class="nav-link" data-nav="loadout">Kho đồ</button>
+          <button type="button" class="nav-link" data-nav="maps">Bản đồ</button>
+          <button type="button" class="nav-link" data-nav="career">Sự nghiệp</button>
+          <button type="button" class="nav-link" data-nav="replays">Replay</button>
+        </nav>
+        <div class="menu-top-cta">
+          <button id="btnQuickMatch" type="button" class="primary">Tìm trận nhanh</button>
+        </div>
+      </header>
+
+      <div class="menu-workspace">
+        <section class="panel menu-panel">
+          <div class="brand">
+            <h1>SẴN SÀNG TÁC CHIẾN</h1>
+            <p class="sub">FPS 3D · 5 đấu 5 · Đặt bom, Team Deathmatch &amp; Tập bắn</p>
+          </div>
+
+          <div id="menuProfileBar" class="profile-strip"></div>
+
+          <div class="field">
+            <label for="nick">Nickname</label>
+            <input id="nick" type="text" maxlength="14" placeholder="Nhập tên người chơi (2–14 ký tự)" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="serverMode">Kiểu máy chủ</label>
+              <select id="serverMode">
+                <option value="render">Trực tuyến (Web / Render)</option>
+                <option value="lan">Mạng nội bộ (LAN)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="serverUrl" id="serverLabel">Địa chỉ server</label>
+              <input id="serverUrl" type="text" placeholder="wss://..." />
+            </div>
+          </div>
+          <p id="serverHint" class="hint"></p>
+
+          <div class="field slider-field">
+            <label for="sens">Độ nhạy chuột: <strong id="sensVal" class="num">1.0</strong></label>
+            <input id="sens" type="range" min="0.2" max="3.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="actions-grid">
+            <button id="btnCreate" type="button" class="primary">Tạo phòng</button>
+            <div class="join-group">
+              <input id="pin" type="text" maxlength="4" inputmode="numeric" placeholder="PIN 4 số" />
+              <input id="joinPass" type="password" maxlength="24" placeholder="Mật khẩu (nếu có)" />
+              <button id="btnJoin" type="button">Vào phòng</button>
+            </div>
+            <button id="btnCancel" type="button" class="danger hidden">Huỷ kết nối</button>
+          </div>
+
+          <div class="solo-row">
+            <button id="btnSolo" type="button" class="solo">Chơi Offline (Đấu với Bot)</button>
+            <button id="btnTraining" type="button" class="secondary-btn">Phòng tập bắn</button>
+          </div>
+
+          <div id="menuStatus" class="status"></div>
+
+          <div class="menu-footer">
+            <button id="btnGfx" type="button">Cài đặt… <span id="gfxSummary" class="muted"></span></button>
+            <button id="btnKeys" type="button">Phím điều khiển</button>
+            <button id="btnGuide" type="button">Hướng dẫn</button>
+            <button id="btnAssets" type="button">Thư viện đồ họa</button>
+          </div>
+        </section>
+
+        <aside class="showcase-card" aria-label="Xem trước nhân vật và vũ khí 3D">
+          <div id="menuStage" class="showcase-mount"></div>
+          <div class="showcase-scrim">
+            <div class="showcase-meta">
+              <strong id="showcaseName">CẢNH SÁT · MŨ CHIẾN THUẬT</strong>
+              <span id="showcaseSub" class="muted">Kéo chuột trên nhân vật để xoay 360°</span>
+            </div>
+            <div class="showcase-controls">
+              <button id="showcaseTeamA" type="button" class="mini">Phe Cướp</button>
+              <button id="showcaseTeamB" type="button" class="mini active">Cảnh sát</button>
+              <button id="btnOpenLoadout" type="button" class="mini">Đổi trang bị</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phòng chờ -->
+  <div id="lobby" class="screen hidden">
+    <div class="panel lobby-panel">
+      <div class="lobby-head">
+        <div>
+          <h2>PHÒNG CHỜ · PIN: <span id="lobbyPin" class="pin-badge num">----</span></h2>
+          <span id="lobbyPing" class="muted num"></span>
+        </div>
+        <div class="lobby-head-actions">
+          <button id="btnReady" type="button">Sẵn sàng</button>
+          <button id="btnBalance" type="button">Cân bằng đội</button>
+          <button id="btnGuide2" type="button">Hướng dẫn</button>
+          <button id="btnLeave" type="button" class="danger">Rời phòng</button>
+        </div>
+      </div>
+
+      <div class="lobby-main-grid">
+        <div class="lobby-left-col">
+          <div class="teams-grid">
+            <div class="team-card red">
+              <div class="team-title">
+                <h3>PHE CƯỚP · ĐỘI ĐỎ <span id="countA" class="num">0/5</span></h3>
+                <button id="joinA" type="button">Vào phe Cướp</button>
+              </div>
+              <ul id="listA" class="player-list"></ul>
+              <div class="botrow hidden" data-team="A">
+                <select class="botLevel">
+                  <option value="1">Máy: Dở</option>
+                  <option value="2">Máy: Thường</option>
+                  <option value="3" selected>Máy: Khá</option>
+                  <option value="4">Máy: Giỏi</option>
+                  <option value="5">Máy: Xuất sắc</option>
+                </select>
+                <button type="button" class="addBotBtn" data-team="A">+ Thêm máy</button>
+              </div>
+            </div>
+
+            <div class="team-card blue">
+              <div class="team-title">
+                <h3>CẢNH SÁT · ĐỘI XANH <span id="countB" class="num">0/5</span></h3>
+                <button id="joinB" type="button">Vào phe Cảnh sát</button>
+              </div>
+              <ul id="listB" class="player-list"></ul>
+              <div class="botrow hidden" data-team="B">
+                <select class="botLevel">
+                  <option value="1">Máy: Dở</option>
+                  <option value="2">Máy: Thường</option>
+                  <option value="3" selected>Máy: Khá</option>
+                  <option value="4">Máy: Giỏi</option>
+                  <option value="5">Máy: Xuất sắc</option>
+                </select>
+                <button type="button" class="addBotBtn" data-team="B">+ Thêm máy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lobby-settings">
+            <label class="chk"><input id="optEconomy" type="checkbox" checked /> Chế độ tiền &amp; mua đồ (B)</label>
+            <label>Chế độ:
+              <select id="optMode">
+                <option value="competitive">Đặt bom 5v5 (Competitive)</option>
+                <option value="casual">Giao hữu (Casual)</option>
+                <option value="tdm">Đội đấu súng (TDM)</option>
+                <option value="gungame">Nâng súng (Gun Game)</option>
+                <option value="training">Phòng tập bắn</option>
+                <option value="custom">Tuỳ chỉnh</option>
+              </select>
+            </label>
+            <label>Số vòng thắng:
+              <select id="optRounds">
+                <option value="3">3 vòng</option>
+                <option value="5">5 vòng</option>
+                <option value="8" selected>8 vòng</option>
+                <option value="12">12 vòng</option>
+                <option value="16">16 vòng</option>
+              </select>
+            </label>
+            <label>Thời gian vòng:
+              <select id="optRoundTime">
+                <option value="60">1 phút</option>
+                <option value="120">2 phút</option>
+                <option value="180" selected>3 phút</option>
+                <option value="240">4 phút</option>
+                <option value="300">5 phút</option>
+              </select>
+            </label>
+            <label>Bản đồ:
+              <select id="optMap"></select>
+            </label>
+            <label>Mật khẩu:
+              <input id="optPass" type="password" maxlength="24" placeholder="Tuỳ chọn" />
+            </label>
+            <span id="optNote" class="muted"></span>
+          </div>
+
+          <div id="offlinePresets" class="offline-presets hidden">
+            <span>Đội hình nhanh (Offline):</span>
+            <button type="button" data-preset="solo">Chỉ mình tôi (0 máy)</button>
+            <button type="button" data-preset="1v1">1 vs 1</button>
+            <button type="button" data-preset="3v3">3 vs 3</button>
+            <button type="button" data-preset="5v5">5 vs 5</button>
+          </div>
+        </div>
+
+        <aside class="lobby-blueprint-card">
+          <div class="blueprint-head">
+            <strong>SƠ ĐỒ CHIẾN THUẬT</strong>
+            <button id="btnVoteMap" type="button" class="mini hidden">Bỏ phiếu đổi map</button>
+          </div>
+          <canvas id="lobbyMapCanvas" width="320" height="240"></canvas>
+          <div id="lobbyMapMeta" class="blueprint-meta"></div>
+          <div id="mapDesc" class="map-desc muted"></div>
+        </aside>
+      </div>
+
+      <div id="lobbyMsg" class="status"></div>
+
+      <div class="lobby-actions">
+        <button id="btnStart" type="button" class="primary">Bắt đầu trận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD trong trận -->
+  <div id="hud" class="screen hidden">
+    <div id="hudLayer" class="hud-layer">
+      <div id="topbar">
+        <div class="team-score red"><span id="aliveA" class="num">0</span><b id="scoreA" class="num">0</b></div>
+        <div class="round-box">
+          <div id="roundlabel">VÒNG 1</div>
+          <div id="timer" class="num">3:00</div>
+          <div id="roundalert" class="round-alert hidden"></div>
+        </div>
+        <div class="team-score blue"><b id="scoreB" class="num">0</b><span id="aliveB" class="num">0</span></div>
+      </div>
+
+      <canvas id="compass"></canvas>
+      <div id="pingbox" class="num"></div>
+      <div id="radar-wrap">
+        <canvas id="radar"></canvas>
+        <div id="radar-map"></div>
+        <div id="floorBadge" class="hidden"></div>
+      </div>
+      <div id="topkillers"></div>
+      <div id="killfeed"></div>
+      <div id="onboardingBox" class="onboarding-box hidden"></div>
+      <div id="trainingHud" class="training-hud hidden"></div>
+
+      <div id="vignette"></div>
+      <div id="dmgdir"><i></i></div>
+      <div id="hitmarker"></div>
+      <div id="pops"></div>
+
+      <div id="crosshair" class="xh-style-classic">
+        <span class="t"></span>
+        <span class="b"></span>
+        <span class="l"></span>
+        <span class="r"></span>
+        <span class="dot"></span>
+        <span class="ring"></span>
+      </div>
+
+      <div id="banner" style="display:none"></div>
+      <div id="bombHint" class="bomb-hint hidden"></div>
+      <div id="interactHint" class="interact-hint hidden"></div>
+      <div id="spectate">
+        <span id="spectateText"></span>
+        <button id="btnSpecMode" type="button" class="mini hidden">[V] Góc nhìn thứ 1</button>
+      </div>
+
+      <div id="bottombar">
+        <div class="hp-box">HP <b id="hp" class="num">100</b></div>
+        <div class="ammo-box">
+          <div id="flashlightBadge" class="flashlight-badge">[P] Đèn pin: TẮT</div>
+          <div id="wname">Súng trường</div>
+          <div id="ammo" class="num">30 / 90</div>
+        </div>
+      </div>
+      <div id="weaponbar"></div>
+
+      <pre id="stats" class="hidden"></pre>
+      <div id="scoreboard" class="hidden"></div>
+    </div>
+
+    <div id="clickplay" class="hidden">
+      <div class="clickplay-card">
+        <h3>NHẤP CHUỘT ĐỂ VÀO TRẬN</h3>
+        <p>WASD di chuyển · Chuột ngắm/bắn · P đèn pin · T công tắc đèn phòng · B mua đồ · Esc nhả chuột</p>
+        <div class="clickplay-actions">
+          <button id="btnKeysGame" type="button">Cài đặt / Tâm ngắm / Phím</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danh sách phòng công khai -->
+  <div id="roomsModal" class="modal hidden">
+    <div class="modal-card wide-card">
+      <div class="modal-head">
+        <span>PHÒNG ĐANG HOẠT ĐỘNG</span>
+        <div class="modal-head-actions">
+          <button id="roomsRefresh" type="button">Làm mới</button>
+          <button id="roomsClose" type="button">✕</button>
+        </div>
+      </div>
+      <div id="roomsBody" class="guide-body"></div>
+    </div>
+  </div>
+
+  <!-- Kho đồ & Đặc nhiệm -->
+  <div id="loadoutModal" class="modal hidden">
+    <div class="modal-card wide-card">
+      <div class="modal-head">
+        <span>KHO ĐỒ &amp; ĐẶC NHIỆM</span>
+        <button id="loClose" type="button">✕</button>
+      </div>
+      <div class="loadout-grid">
+        <div>
+          <h4>Phe xem trước</h4>
+          <div class="seg-row">
+            <button id="loTeamA" type="button">Phe Cướp (Đỏ)</button>
+            <button id="loTeamB" type="button" class="active">Cảnh sát (Xanh)</button>
+          </div>
+          <h4>Biến thể mũ chiến thuật</h4>
+          <div id="loVariants" class="choice-list"></div>
+          <h4>Lớp sơn vũ khí</h4>
+          <div id="loFinishes" class="swatch-list"></div>
+          <h4>Súng trưng bày</h4>
+          <div id="loWeapons" class="choice-grid"></div>
+          <div class="modal-actions">
+            <button id="loOpenSkins" type="button" class="primary">Chọn Skin &amp; Màu trang phục (Cài đặt)…</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thư viện Bản đồ Blueprint -->
+  <div id="mapsModal" class="modal hidden">
+    <div class="modal-card xwide-card">
+      <div class="modal-head">
+        <span>BẢN ĐỒ CHIẾN THUẬT &amp; SƠ ĐỒ BLUEPRINT</span>
+        <button id="mapsClose" type="button">✕</button>
+      </div>
+      <div class="maps-browser-grid">
+        <div id="mapsList" class="maps-list"></div>
+        <div class="maps-detail">
+          <canvas id="mapDetailCanvas" width="460" height="340"></canvas>
+          <div id="mapDetailMeta" class="blueprint-meta"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hồ sơ sự nghiệp & Thành tích -->
+  <div id="careerModal" class="modal hidden">
+    <div class="modal-card wide-card">
+      <div class="modal-head">
+        <span>HỒ SƠ SỰ NGHIỆP &amp; THÀNH TÍCH</span>
+        <button id="careerClose" type="button">✕</button>
+      </div>
+      <div id="careerSummary" class="career-summary"></div>
+      <h4>Thành tích</h4>
+      <div id="careerAchievements" class="ach-grid"></div>
+      <h4>Lịch sử trận gần nhất</h4>
+      <div id="careerHistory" class="guide-body"></div>
+    </div>
+  </div>
+
+  <!-- Trình phát Replay -->
+  <div id="replayModal" class="modal hidden">
+    <div class="modal-card xwide-card">
+      <div class="modal-head">
+        <span>PHÁT LẠI TRẬN ĐẤU (REPLAY 2D)</span>
+        <button id="replayClose" type="button">✕</button>
+      </div>
+      <div class="replay-layout">
+        <div id="replayList" class="replay-list"></div>
+        <div class="replay-stage">
+          <canvas id="replayCanvas" width="520" height="360"></canvas>
+          <div class="replay-controls">
+            <button id="replayPlay" type="button" class="primary">Phát</button>
+            <input id="replaySeek" type="range" min="0" max="100" value="0" />
+            <select id="replaySpeed">
+              <option value="0.5">0.5× chậm</option>
+              <option value="1" selected>1× bình thường</option>
+              <option value="2">2× tua nhanh</option>
+              <option value="4">4× siêu nhanh</option>
+            </select>
+            <select id="replayFocus"><option value="0">Toàn bộ</option></select>
+          </div>
+          <div id="replayEvents" class="replay-events muted small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp xác nhận rời phòng -->
+  <div id="leaveConfirm" class="modal hidden">
+    <div class="modal-card small-card">
+      <h3>Rời phòng?</h3>
+      <p>Bạn có chắc chắn muốn rời phòng và quay về menu chính?</p>
+      <div class="modal-actions">
+        <button id="leaveConfirmYes" type="button" class="danger">YES · Rời phòng</button>
+        <button id="leaveConfirmNo" type="button" class="primary">NO · Ở lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp xác nhận đổi chế độ hiển thị -->
+  <div id="dispConfirm" class="modal hidden">
+    <div class="modal-card small-card">
+      <h3>Giữ cài đặt hiển thị mới?</h3>
+      <p>Tự động hoàn tác sau <strong id="dispCount" class="num">15</strong> giây.</p>
+      <div class="modal-actions">
+        <button id="dispKeep" type="button" class="primary">Giữ</button>
+        <button id="dispUndo" type="button">Hoàn tác</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hướng dẫn -->
+  <div id="guide" class="modal hidden">
+    <div class="modal-card wide-card">
+      <div class="modal-head">
+        <span>HƯỚNG DẪN</span>
+        <button id="guideClose" type="button">✕</button>
+      </div>
+      <div id="guideBody" class="guide-body"></div>
+    </div>
+  </div>
+
+  <!-- Thư viện đồ họa -->
+  <div id="assetsPanel" class="modal hidden">
+    <div class="modal-card wide-card">
+      <div class="modal-head">
+        <span>THƯ VIỆN ĐỒ HỌA</span>
+        <button id="assetsClose" type="button">✕</button>
+      </div>
+      <div class="assets-toolbar">
+        <button id="assetsInstall" type="button">Cài từ thư mục…</button>
+        <button id="assetsCheck" type="button">Kiểm tra cập nhật</button>
+        <span id="assetsMsg" class="muted"></span>
+      </div>
+      <div id="assetsBody" class="guide-body"></div>
+    </div>
+  </div>
+
+  <!-- Cài đặt 5 tab -->
+  <div id="gfxModal" class="modal hidden">
+    <div class="modal-card wide-card">
+      <div class="modal-tabs">
+        <button id="tabBtnGfx" type="button" class="active">Đồ họa</button>
+        <button id="tabBtnDisplay" type="button">Hiển thị &amp; HUD</button>
+        <button id="tabBtnSkins" type="button">Trang phục &amp; Skin</button>
+        <button id="tabBtnKeys" type="button">Phím điều khiển</button>
+        <button id="tabBtnAudio" type="button">Âm thanh</button>
+        <button id="tabBtnCrosshair" type="button">Tâm ngắm &amp; Chuột</button>
+      </div>
+
+      <div id="tabGfx">
+        <div class="gfx-grid">
+          <label>Chế độ hiển thị
+            <select id="gDisplayMode">
+              <option value="windowed">Cửa sổ</option>
+              <option value="borderless">Không viền</option>
+              <option value="fullscreen">Toàn màn hình</option>
+            </select>
+          </label>
+          <label>Độ phân giải
+            <select id="gResolution"></select>
+          </label>
+          <label>Giới hạn FPS
+            <select id="gFps">
+              <option value="0">Không giới hạn</option>
+              <option value="60">60 FPS</option>
+              <option value="120">120 FPS</option>
+              <option value="144">144 FPS</option>
+              <option value="165">165 FPS</option>
+              <option value="240">240 FPS</option>
+            </select>
+          </label>
+          <label class="chk">
+            <input id="gVsync" type="checkbox" checked /> V-Sync
+            <small id="gVsyncNote" class="muted"></small>
+          </label>
+          <label>Mức đồ họa (Preset)
+            <select id="gPreset">
+              <option value="auto">Auto (theo FPS mục tiêu)</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="ultra">Ultra</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label>Render Scale: <strong id="gScaleVal" class="num">100%</strong>
+            <input id="gScale" type="range" min="50" max="125" step="5" value="100" />
+            <small id="gScaleNote" class="muted"></small>
+          </label>
+          <label>Bóng đổ (0–4)
+            <input id="gShadow" type="range" min="0" max="4" step="1" value="3" />
+          </label>
+          <label>Lọc bề mặt (0–3)
+            <input id="gTexture" type="range" min="0" max="3" step="1" value="2" />
+          </label>
+          <label>AO (0–2)
+            <input id="gAo" type="range" min="0" max="2" step="1" value="1" />
+          </label>
+          <label>Hậu kỳ (0–2)
+            <input id="gPost" type="range" min="0" max="2" step="1" value="1" />
+          </label>
+          <label>Hiệu ứng (0–3)
+            <input id="gFx" type="range" min="0" max="3" step="1" value="2" />
+          </label>
+          <label class="chk">
+            <input id="gShowFps" type="checkbox" /> Hiện FPS / ping (F3)
+          </label>
+        </div>
+
+        <p id="gInfo" class="muted small"></p>
+        <p id="gWarn" class="warn small"></p>
+
+        <div id="envFx" class="envfx-box">
+          <div class="envfx-head">
+            <strong>Hiệu ứng môi trường (Environment FX)</strong>
+            <button id="eReset" type="button">Đặt lại mặc định</button>
+          </div>
+          <div class="envfx-grid">
+            <label class="chk"><input id="eEnabled" type="checkbox" checked /> Bật hiệu ứng môi trường</label>
+            <label>Chất lượng
+              <select id="eQuality">
+                <option value="low">Low</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="high">High</option>
+                <option value="ultra">Ultra</option>
+              </select>
+            </label>
+            <label>Mật độ: <strong id="eDensityVal" class="num">100%</strong>
+              <input id="eDensity" type="range" min="20" max="100" step="5" value="100" />
+            </label>
+            <label class="chk"><input id="eAdaptive" type="checkbox" checked /> Tự giảm theo FPS</label>
+            <label class="chk"><input id="eRain" type="checkbox" checked /> Mưa</label>
+            <label class="chk"><input id="eThunder" type="checkbox" checked /> Sấm chớp</label>
+            <label class="chk"><input id="eWind" type="checkbox" checked /> Gió</label>
+            <label class="chk"><input id="eFog" type="checkbox" checked /> Sương mù</label>
+            <label class="chk"><input id="eLeaves" type="checkbox" checked /> Lá bay</label>
+            <label class="chk"><input id="eDust" type="checkbox" checked /> Bụi</label>
+            <label class="chk"><input id="eSnow" type="checkbox" checked /> Tuyết</label>
+            <label class="chk"><input id="eCamera" type="checkbox" checked /> Giọt mưa ống kính</label>
+          </div>
+          <p id="eStatus" class="muted small"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button id="gApply" type="button" class="primary">Áp dụng</button>
+          <button id="gRevert" type="button">Hoàn tác</button>
+          <button id="gClose" type="button">Đóng</button>
+        </div>
+      </div>
+
+      <div id="tabDisplay" class="hidden">
+        <div class="gfx-grid">
+          <label>Độ sắc nét hình ảnh (Sharpness): <strong id="hSharpVal" class="num">45%</strong>
+            <input id="hSharp" type="range" min="0" max="1" step="0.05" value="0.45" />
+          </label>
+          <label>Tỷ lệ HUD (HUD Scale): <strong id="hScaleVal" class="num">100%</strong>
+            <input id="hScale" type="range" min="0.8" max="1.25" step="0.05" value="1.0" />
+          </label>
+          <label>Độ mờ nền HUD: <strong id="hOpacityVal" class="num">85%</strong>
+            <input id="hOpacity" type="range" min="0.55" max="1.0" step="0.05" value="0.85" />
+          </label>
+          <label>Kích thước Radar: <strong id="hRadarVal" class="num">172 px</strong>
+            <input id="hRadar" type="range" min="136" max="220" step="4" value="172" />
+          </label>
+          <label class="chk">
+            <input id="hColorblind" type="checkbox" /> Bảng màu thân thiện mù màu (Cam / Xanh ngọc)
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="dClose" type="button">Đóng</button>
+        </div>
+      </div>
+
+      <div id="tabKeys" class="hidden">
+        <div id="keysBody" class="guide-body"></div>
+        <div class="modal-actions">
+          <button id="kClose" type="button">Đóng</button>
+        </div>
+      </div>
+
+      <div id="tabAudio" class="hidden">
+        <div class="gfx-grid">
+          <label>Âm lượng tổng: <strong id="hMasterVolVal" class="num">100%</strong>
+            <input id="hMasterVol" type="range" min="0" max="1.5" step="0.05" value="1.0" />
+          </label>
+          <label>Tiếng súng &amp; cháy nổ: <strong id="hGunVolVal" class="num">100%</strong>
+            <input id="hGunVol" type="range" min="0" max="1.5" step="0.05" value="1.0" />
+          </label>
+          <label>Tiếng bước chân: <strong id="hStepsVolVal" class="num">100%</strong>
+            <input id="hStepsVol" type="range" min="0" max="1.5" step="0.05" value="1.0" />
+          </label>
+          <label>Môi trường &amp; thời tiết: <strong id="hEnvVolVal" class="num">100%</strong>
+            <input id="hEnvVol" type="range" min="0" max="1.5" step="0.05" value="1.0" />
+          </label>
+          <label>Thông báo giao diện / C4: <strong id="hUiVolVal" class="num">100%</strong>
+            <input id="hUiVol" type="range" min="0" max="1.5" step="0.05" value="1.0" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="aClose" type="button">Đóng</button>
+        </div>
+      </div>
+
+      <div id="tabCrosshair" class="hidden">
+        <div class="xh-editor">
+          <div class="xh-preview-wrap">
+            <canvas id="xhPreview" width="160" height="160"></canvas>
+            <small class="muted">Xem trước tâm ngắm trực tiếp</small>
+          </div>
+          <div class="gfx-grid">
+            <label>Kiểu tâm ngắm
+              <select id="hXhStyle">
+                <option value="classic">Cổ điển (4 gạch)</option>
+                <option value="t">Chữ T</option>
+                <option value="circle">Vòng tròn</option>
+                <option value="dot">Chấm tâm</option>
+              </select>
+            </label>
+            <label>Màu tâm ngắm
+              <input id="hXhColor" type="color" value="#6eff82" />
+            </label>
+            <label>Độ dài vạch: <strong id="hXhSizeVal" class="num">9 px</strong>
+              <input id="hXhSize" type="range" min="4" max="18" step="1" value="9" />
+            </label>
+            <label>Độ dày vạch: <strong id="hXhThickVal" class="num">2 px</strong>
+              <input id="hXhThick" type="range" min="1" max="4" step="1" value="2" />
+            </label>
+            <label>Khoảng hở gốc: <strong id="hXhGapVal" class="num">4 px</strong>
+              <input id="hXhGap" type="range" min="0" max="14" step="1" value="4" />
+            </label>
+            <label class="chk"><input id="hXhDot" type="checkbox" /> Chấm giữa tâm</label>
+            <label class="chk"><input id="hXhOutline" type="checkbox" checked /> Viền đen tương phản</label>
+            <label class="chk"><input id="hXhDyn" type="checkbox" checked /> Co giãn theo tản đạn</label>
+            <label>Hệ số chuột khi ngắm (ADS): <strong id="hAdsMulVal" class="num">0.75×</strong>
+              <input id="hAdsMul" type="range" min="0.3" max="1.2" step="0.05" value="0.75" />
+            </label>
+            <label class="chk"><input id="hInvertY" type="checkbox" /> Đảo trục dọc chuột (Invert Y)</label>
+            <label>Độ mượt điều khiển
+              <select id="hControlPreset">
+                <option value="tactical">Chiến thuật (ổn định)</option>
+                <option value="balanced" selected>Cân bằng</option>
+                <option value="fast">Nhanh nhạy</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="hReplayOnboarding" type="button">Bật lại hướng dẫn tân binh</button>
+          <button id="hDownloadDiag" type="button">Tải chẩn đoán JSON</button>
+          <button id="hReset" type="button">Khôi phục mặc định</button>
+          <button id="cClose" type="button">Đóng</button>
+        </div>
+      </div>
+
+      <div id="tabSkins" class="hidden">
+        <div class="skins-layout">
+          <div class="skin-preview-box">
+            <div class="seg-row">
+              <button id="skinTeamB" type="button" class="active">Cảnh sát (CT)</button>
+              <button id="skinTeamA" type="button">Phe Cướp (T)</button>
+            </div>
+            <canvas id="skinPreviewCanvas" width="210" height="310"></canvas>
+            <strong id="skinPreviewTitle" class="skin-preview-title">CẢNH SÁT (CT)</strong>
+            <small id="skinPreviewSub" class="muted skin-preview-sub">Phong cách CS cổ điển.</small>
+          </div>
+
+          <div class="skin-controls">
+            <div class="gfx-grid">
+              <label>Trang phục Cảnh sát (Đội B)
+                <select id="skinSelectB"></select>
+              </label>
+              <label>Trang phục Phe Cướp (Đội A)
+                <select id="skinSelectA"></select>
+              </label>
+              <label>Kiểu dựng nhân vật 3D
+                <select id="skinModelMode"></select>
+              </label>
+              <label>Phụ kiện đầu
+                <select id="skinOperatorVariant"></select>
+              </label>
+            </div>
+
+            <div class="skin-section-head">
+              <strong>Bộ trang phục có sẵn (từ thư mục <code>skins/</code> &amp; file đã nạp)</strong>
+            </div>
+            <div id="skinPresetList" class="swatch-list"></div>
+
+            <div class="skin-section-head">
+              <strong>Tuỳ chỉnh màu sắc &amp; phong cách cho phe đang xem</strong>
+            </div>
+            <div class="skin-color-grid">
+              <label>Màu áo <input id="skinColUniform" type="color" value="#214c8c" /></label>
+              <label>Màu quần <input id="skinColPants" type="color" value="#1e4278" /></label>
+              <label>Màu mũ <input id="skinColHelmet" type="color" value="#224c80" /></label>
+              <label>Áo giáp <input id="skinColVest" type="color" value="#1a1e24" /></label>
+              <label>Mặt nạ <input id="skinColMask" type="color" value="#181b20" /></label>
+              <label>Găng tay <input id="skinColGlove" type="color" value="#25282e" /></label>
+              <label>Kính mũ <input id="skinColGlass" type="color" value="#28363c" /></label>
+              <label>Băng đội <input id="skinColAccent" type="color" value="#2589ff" /></label>
+            </div>
+
+            <div class="gfx-grid skin-style-grid">
+              <label>Hoạ tiết quần áo
+                <select id="skinCamo"></select>
+              </label>
+              <label>Hoạ tiết mũ
+                <select id="skinHelmetCamo"></select>
+              </label>
+              <label>Kiểu mũ
+                <select id="skinHeadgear"></select>
+              </label>
+              <label>Khuôn mặt
+                <select id="skinFace"></select>
+              </label>
+              <label>Phù hiệu vai
+                <select id="skinPatch"></select>
+              </label>
+              <label class="chk">
+                <input id="skinFingerless" type="checkbox" checked /> Găng tay hở ngón (CS gốc)
+              </label>
+            </div>
+
+            <div class="skin-save-row">
+              <input id="skinCustomName" type="text" maxlength="40" placeholder="Tên gói skin mới (ví dụ: Đặc nhiệm xanh)" />
+              <button id="skinSaveCustom" type="button" class="primary">Lưu thành Skin riêng</button>
+              <button id="skinDeleteCustom" type="button" class="danger hidden">Xoá skin này</button>
+            </div>
+
+            <div id="skinStatus" class="skin-status small muted"></div>
+          </div>
+        </div>
+
+        <input id="skinFileInput" type="file" accept=".json,application/json,image/png,image/jpeg,image/webp" class="hidden" />
+        <div class="modal-actions">
+          <button id="skinImportBtn" type="button" class="primary">Nạp từ file tải về (.json / ảnh)…</button>
+          <button id="skinExportBtn" type="button">Tải mẫu skin (.json)</button>
+          <button id="skinResetBtn" type="button">Khôi phục mặc định (CS Gốc)</button>
+          <button id="sClose" type="button">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/bundle.js"></script>
+</body>
+</html>

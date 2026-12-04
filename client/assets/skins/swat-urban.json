@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "swat-urban",
+  "name": "SWAT Đô Thị",
+  "author": "AHIHI Tactical",
+  "version": "1.0.0",
+  "description": "Đội đặc nhiệm SWAT xanh đen trầm, giáp nặng đen mờ và kính chiến thuật xanh băng.",
+  "teams": {
+    "B": {
+      "label": "SWAT Đô Thị",
+      "uniform": "#1b2e4b",
+      "pants": "#16243a",
+      "vest": "#12151a",
+      "pouch": "#1e242e",
+      "helmet": "#192942",
+      "boot": "#101216",
+      "mask": "#12151b",
+      "glove": "#1c2026",
+      "glass": "#1e4b6e",
+      "accent": "#38bdf8",
+      "sleeve": "#1b2e4b",
+      "camo": "urban_digital",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "swat_shield"
+    },
+    "A": {
+      "label": "Biệt Kích Phố Cổ",
+      "uniform": "#484440",
+      "pants": "#363330",
+      "vest": "#261b18",
+      "pouch": "#3b2c26",
+      "helmet": "#2d2926",
+      "boot": "#1b1614",
+      "mask": "#1a1514",
+      "glove": "#2b2522",
+      "glass": "#291815",
+      "accent": "#ef4444",
+      "sleeve": "#484440",
+      "camo": "urban_digital",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "none"
+    }
+  }
+}

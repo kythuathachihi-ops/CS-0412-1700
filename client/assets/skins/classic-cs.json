@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "classic-cs",
+  "name": "CS Cổ Điển (Mặc định)",
+  "author": "AHIHI Classic",
+  "version": "1.0.0",
+  "description": "Phong cách CS gốc: Cảnh sát áo xanh cobalt, giáp đen, mũ bảo hộ + kính chiến thuật, mặt nạ trùm đầu và găng hở ngón.",
+  "teams": {
+    "B": {
+      "label": "Cảnh sát (CT Classic)",
+      "uniform": "#214c8c",
+      "pants": "#1e4278",
+      "vest": "#1a1e24",
+      "pouch": "#242933",
+      "helmet": "#224c80",
+      "boot": "#15181e",
+      "mask": "#181b20",
+      "glove": "#25282e",
+      "glass": "#28363c",
+      "accent": "#2589ff",
+      "sleeve": "#214c8c",
+      "camo": "solid_tactical",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "cs_crest"
+    },
+    "A": {
+      "label": "Phe Cướp (T Classic)",
+      "uniform": "#7e7454",
+      "pants": "#6a6045",
+      "vest": "#2b2520",
+      "pouch": "#4a4032",
+      "helmet": "#26221f",
+      "boot": "#261d17",
+      "mask": "#1a1816",
+      "glove": "#4a3a28",
+      "glass": "#1e1610",
+      "accent": "#ff4b36",
+      "sleeve": "#72684b",
+      "camo": "classic_t",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "none"
+    }
+  }
+}

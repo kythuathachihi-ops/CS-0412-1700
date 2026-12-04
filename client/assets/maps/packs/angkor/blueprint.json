@@ -1,0 +1,230 @@
+{
+  "version": "2.0",
+  "archetype": "central-courtyard-jungle-temple",
+  "tacticalProfile": "central-sanctuary-and-surrounding-galleries",
+  "footprint": {
+    "shape": "temple-courtyard-compound",
+    "width": 106,
+    "depth": 106,
+    "areaRatio": 0.76,
+    "polygon": [
+      [
+        -39.05,
+        -53.0
+      ],
+      [
+        53.0,
+        -53.0
+      ],
+      [
+        53.0,
+        39.05
+      ],
+      [
+        39.05,
+        39.05
+      ],
+      [
+        39.05,
+        53.0
+      ],
+      [
+        -53.0,
+        53.0
+      ],
+      [
+        -53.0,
+        -39.05
+      ],
+      [
+        -39.05,
+        -39.05
+      ]
+    ],
+    "carvedZones": [
+      "NW Jungle Ruins",
+      "SE Jungle Ruins"
+    ]
+  },
+  "bombSites": [
+    {
+      "id": "A",
+      "name": "Hành lang Tượng đá Tây",
+      "x": -32.1,
+      "y": 0.0,
+      "z": -14.6,
+      "radius": 5.17
+    },
+    {
+      "id": "B",
+      "name": "Hành lang Tượng đá Đông",
+      "x": 32.1,
+      "y": 0.0,
+      "z": 14.6,
+      "radius": 5.17
+    }
+  ],
+  "routes": [
+    {
+      "id": "west_gallery",
+      "name": "Hành lang Rêu phong Tây",
+      "laneType": "main",
+      "lengthM": 81,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          -16.74,
+          0,
+          43.24
+        ],
+        [
+          -32.08,
+          0,
+          19.53
+        ],
+        [
+          -32.08,
+          0,
+          0.0
+        ],
+        [
+          -32.08,
+          0,
+          -14.64
+        ]
+      ]
+    },
+    {
+      "id": "central_sanctuary",
+      "name": "Sân nghi lễ & Tháp Đền",
+      "laneType": "vertical",
+      "lengthM": 89,
+      "minWidthM": 4.0,
+      "maxElevationM": 2.4,
+      "waypoints": [
+        [
+          0.0,
+          0,
+          43.24
+        ],
+        [
+          0.0,
+          0,
+          13.95
+        ],
+        [
+          0.0,
+          2.4,
+          0.0
+        ],
+        [
+          0.0,
+          0,
+          -13.95
+        ],
+        [
+          0.0,
+          0,
+          -43.24
+        ]
+      ]
+    },
+    {
+      "id": "east_gallery",
+      "name": "Hành lang Rêu phong Đông",
+      "laneType": "main",
+      "lengthM": 81,
+      "minWidthM": 4.0,
+      "maxElevationM": 0.0,
+      "waypoints": [
+        [
+          16.74,
+          0,
+          -43.24
+        ],
+        [
+          32.08,
+          0,
+          -19.53
+        ],
+        [
+          32.08,
+          0,
+          0.0
+        ],
+        [
+          32.08,
+          0,
+          14.64
+        ]
+      ]
+    }
+  ],
+  "elevationZones": [
+    {
+      "id": "central_temple_terrace",
+      "elevationM": 2.4,
+      "desc": "Đỉnh tháp trung tâm sân nghi lễ"
+    },
+    {
+      "id": "terrain_terraces",
+      "elevationM": 1.6,
+      "desc": "Địa hình đồi/bậc thang đa tầng & vị trí cao điểm"
+    }
+  ],
+  "ambushSpots": [
+    [
+      0.0,
+      2.4,
+      0.0
+    ],
+    [
+      -21.62,
+      0,
+      0.0
+    ],
+    [
+      21.62,
+      0,
+      0.0
+    ],
+    [
+      -11.86,
+      0,
+      19.53
+    ]
+  ],
+  "chokePoints": [
+    [
+      -21.62,
+      0.0
+    ],
+    [
+      21.62,
+      0.0
+    ],
+    [
+      0.0,
+      25.11
+    ],
+    [
+      0.0,
+      -25.11
+    ]
+  ],
+  "sightlines": [
+    {
+      "from": "spawnA",
+      "to": "spawnB",
+      "blocked": true,
+      "blocker": "Stone Gate Screens + Central Temple Spire"
+    }
+  ],
+  "landmarks": [
+    "Stepped Temple Spire",
+    "Stone Screens",
+    "Jungle Trees",
+    "Ceremonial Courtyard"
+  ]
+}

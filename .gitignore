@@ -1,0 +1,13 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+client/release/
+public/assets/aistudio/
+.aistudio/
+client/read
+README-0.6.md
+*.log
+.DS_Store
+tools/.generated-*
+

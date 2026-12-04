@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "ct-woodland-cz",
+  "name": "Spec-Ops Mũ Camo (CS:CZ)",
+  "author": "AHIHI Classic",
+  "version": "1.0.0",
+  "description": "Đặc nhiệm Condition Zero: mũ rằn ri nâu-rêu-đỏ, kính phản quang xanh-hổ phách, áo xanh cobalt có phù hiệu vai và găng hở ngón nâu ô-liu.",
+  "teams": {
+    "B": {
+      "label": "Đặc nhiệm CZ (Mũ Camo)",
+      "uniform": "#235096",
+      "pants": "#1d2430",
+      "vest": "#181b21",
+      "pouch": "#252a34",
+      "helmet": "#6b5d3e",
+      "boot": "#15171c",
+      "mask": "#232521",
+      "glove": "#665238",
+      "glass": "#3a4f2d",
+      "accent": "#e05a2b",
+      "sleeve": "#235096",
+      "camo": "solid_tactical",
+      "helmetCamo": "woodland",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "cs_crest"
+    },
+    "A": {
+      "label": "Lính Đánh Thuê Sa Mạc",
+      "uniform": "#b88c56",
+      "pants": "#8f693e",
+      "vest": "#4b2319",
+      "pouch": "#6b472b",
+      "helmet": "#704d2c",
+      "boot": "#2b1d14",
+      "mask": "#3a1b16",
+      "glove": "#423022",
+      "glass": "#281912",
+      "accent": "#ff5a36",
+      "sleeve": "#ab804d",
+      "camo": "desert",
+      "helmetCamo": "desert",
+      "face": "goggles",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "none"
+    }
+  }
+}

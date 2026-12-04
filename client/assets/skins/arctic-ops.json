@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "arctic-ops",
+  "name": "Đặc Nhiệm Bắc Cực",
+  "author": "AHIHI Tactical",
+  "version": "1.0.0",
+  "description": "Ngụy trang vùng tuyết xám-trắng kết hợp giáp tối màu tương phản cao.",
+  "teams": {
+    "B": {
+      "label": "Arctic Spec-Ops",
+      "uniform": "#aeb9c7",
+      "pants": "#8f9dad",
+      "vest": "#1e293b",
+      "pouch": "#334155",
+      "helmet": "#9aa8b8",
+      "boot": "#1e242c",
+      "mask": "#1f2937",
+      "glove": "#28323e",
+      "glass": "#2563eb",
+      "accent": "#60a5fa",
+      "sleeve": "#aeb9c7",
+      "camo": "arctic",
+      "helmetCamo": "arctic",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": false,
+      "patch": "cs_crest"
+    },
+    "A": {
+      "label": "Arctic Avengers",
+      "uniform": "#c4beb5",
+      "pants": "#8b857c",
+      "vest": "#3b2320",
+      "pouch": "#573934",
+      "helmet": "#9e988f",
+      "boot": "#261f1d",
+      "mask": "#241817",
+      "glove": "#332a27",
+      "glass": "#381c19",
+      "accent": "#f97316",
+      "sleeve": "#c4beb5",
+      "camo": "arctic",
+      "helmetCamo": "solid",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": false,
+      "patch": "none"
+    }
+  }
+}

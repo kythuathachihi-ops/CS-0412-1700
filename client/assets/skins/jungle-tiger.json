@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "jungle-tiger",
+  "name": "Rừng Rậm Nhiệt Đới",
+  "author": "AHIHI Tactical",
+  "version": "1.0.0",
+  "description": "Quân phục rằn ri xanh rêu rừng nhiệt đới với giáp dã chiến và kính bảo hộ.",
+  "teams": {
+    "B": {
+      "label": "Biệt Kích Rừng Xanh",
+      "uniform": "#35543e",
+      "pants": "#2a4532",
+      "vest": "#1b241e",
+      "pouch": "#2d3b2f",
+      "helmet": "#324f3a",
+      "boot": "#171c18",
+      "mask": "#1b221d",
+      "glove": "#29332a",
+      "glass": "#423a1e",
+      "accent": "#22c55e",
+      "sleeve": "#35543e",
+      "camo": "tiger_stripe",
+      "helmetCamo": "woodland",
+      "face": "balaclava",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "cs_crest"
+    },
+    "A": {
+      "label": "Du Kích Rừng Sâu",
+      "uniform": "#6b5a3a",
+      "pants": "#54462c",
+      "vest": "#3b2c1d",
+      "pouch": "#4f3c28",
+      "helmet": "#59482e",
+      "boot": "#241b13",
+      "mask": "#2b2118",
+      "glove": "#3d2f22",
+      "glass": "#2b1e12",
+      "accent": "#f59e0b",
+      "sleeve": "#6b5a3a",
+      "camo": "classic_t",
+      "helmetCamo": "desert",
+      "face": "goggles",
+      "headgear": "helmet_goggles",
+      "fingerless": true,
+      "patch": "none"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "subway",
+  "name": "Nhà ga tàu điện ngầm",
+  "version": "2.0.0",
+  "author": "AHIHI Studio",
+  "description": "Nhà ga tàu điện ngầm kín mái: hai đường ray giữa sân ga, đoàn tàu metro đỗ có cửa đi xuyên qua, phòng điều khiển tầng 2 với cầu thang sắt và hành lang kỹ thuật hai bên.",
+  "environment": "subway",
+  "recommendedPlayers": 10,
+  "assets": {
+    "scene": "scene.glb",
+    "collision": "collision.glb",
+    "preview": null
+  },
+  "spawnPoints": "spawns.json",
+  "lighting": "lighting.json",
+  "blueprint": "blueprint.json",
+  "settings": {
+    "environment": "subway",
+    "fog": true,
+    "weather": "clear",
+    "shadows": true,
+    "indoor": true
+  },
+  "features": {
+    "rain": false,
+    "wind": true,
+    "dust": false,
+    "fog": true
+  },
+  "performance": {
+    "recommendedQuality": "balanced",
+    "maxVisibleEffects": 80
+  },
+  "tactical": {
+    "footprintShape": "stepped-metro-concourse",
+    "routeCount": 4,
+    "bombSites": [
+      {
+        "id": "A",
+        "name": "Sân ga Tuyến 1 Tây",
+        "x": -21.62,
+        "y": 0.8,
+        "z": -8.11,
+        "radius": 5.29
+      },
+      {
+        "id": "B",
+        "name": "Sân ga Tuyến 2 Đông",
+        "x": 21.62,
+        "y": 0.8,
+        "z": 8.11,
+        "radius": 5.29
+      }
+    ]
+  }
+}
